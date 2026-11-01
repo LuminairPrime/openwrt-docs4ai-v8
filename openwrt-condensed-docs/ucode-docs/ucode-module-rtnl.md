@@ -2,7 +2,7 @@
 module: rtnl
 title: ucode module - rtnl
 source: https://github.com/jow-/ucode/blob/master/lib/rtnl.c
-generated: 2026-10-01 10:48 UTC from commit cef095d
+generated: 2026-11-01 11:07 UTC from commit a2c42ea
 ---
 
 # ucode module: `rtnl`
@@ -55,11 +55,12 @@ the `ucode` interpreter with the `-lrtnl` switch.
 * [rtnl](#module_rtnl)
     * _instance_
         * [.error()](#module_rtnl+error) ⇒ `string`
-        * [.request(cmd, flags, payload)](#module_rtnl+request) ⇒ `\*`
+        * [.request(cmd, flags, payload)](#module_rtnl+request) ⇒ `Object` \| `Array.<Object>` \| `boolean`
         * [.listener(callback, [commands], [groups])](#module_rtnl+listener) ⇒ [`listener`](#module_rtnl.listener)
     * _static_
         * [.listener](#module_rtnl.listener)
             * [.set_commands(commands)](#module_rtnl.listener+set_commands) ⇒ `boolean`
+            * [.set_overrun_handler(handler)](#module_rtnl.listener+set_overrun_handler) ⇒ `boolean`
             * [.close()](#module_rtnl.listener+close) ⇒ `boolean`
     * _inner_
         * [~Netlink message flags](#module_rtnl..Netlink message flags)
@@ -125,13 +126,19 @@ print(error(), "\n");
 ```
 <a name="module_rtnl+request"></a>
 
-### rtnl.request(cmd, flags, payload) ⇒ `\*`
+### rtnl.request(cmd, flags, payload) ⇒ `Object` \| `Array.<Object>` \| `boolean`
 Send a netlink request.
 
 Sends a netlink request with the specified command, flags, and payload.
 
 **Kind**: instance method of [`rtnl`](#module_rtnl)  
-**Returns**: `\*` - - The response data or null on error  
+**Returns**: `Object` \| `Array.<Object>` \| `boolean` - - The response data, true for a
+                                        successful acknowledgement without
+                                        data, false when the kernel refuses
+                                        the request or the reply cannot be
+                                        received, or null for a dump
+                                        without entries and when the
+                                        request cannot be sent  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -176,6 +183,7 @@ let routeListener = listener((msg) => {
 
 * [.listener](#module_rtnl.listener)
     * [.set_commands(commands)](#module_rtnl.listener+set_commands) ⇒ `boolean`
+    * [.set_overrun_handler(handler)](#module_rtnl.listener+set_overrun_handler) ⇒ `boolean`
     * [.close()](#module_rtnl.listener+close) ⇒ `boolean`
 
 <a name="module_rtnl.listener+set_commands"></a>
@@ -196,6 +204,47 @@ Updates the set of netlink commands that the listener will receive.
 ```js
 // Update listener to only receive route messages
 listener.set_commands([RTM_NEWROUTE, RTM_DELROUTE]);
+```
+<a name="module_rtnl.listener+set_overrun_handler"></a>
+
+#### listener.set\_overrun\_handler(handler) ⇒ `boolean`
+Set the overrun handler of a netlink listener.
+
+The kernel drops event messages when the receive buffer of the event
+socket is full. The module then enlarges the buffer and calls the
+overrun handler of each listener without arguments.
+
+Events of every joined group can be lost, including deletions. The
+handler must dump each table that the script keeps state for. It must
+treat every entry of the dump as new or changed, and every cached entry
+that is missing from the dump as deleted.
+
+**Kind**: instance method of [`listener`](#module_rtnl.listener)  
+**Returns**: `boolean` - - true if successful, null if the listener is closed  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| handler | `function` | The function to call after an overrun, or `null` to remove it |
+
+**Example**  
+```js
+// Rebuild the link cache after lost events
+listener.set_overrun_handler(() => {
+    let dump = request(RTM_GETLINK, NLM_F_DUMP, {});
+    let seen = {};
+
+    if (dump === false)
+        return;
+
+    for (let link in dump ?? []) {
+        seen[link.ifname] = true;
+        links[link.ifname] = link;
+    }
+
+    for (let name in keys(links))
+        if (!seen[name])
+            delete links[name];
+});
 ```
 <a name="module_rtnl.listener+close"></a>
 

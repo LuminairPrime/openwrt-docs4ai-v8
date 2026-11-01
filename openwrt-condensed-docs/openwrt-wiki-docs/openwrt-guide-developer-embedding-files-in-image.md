@@ -2,7 +2,7 @@
 
 > **Source:** https://openwrt.org/docs/guide-developer/embedding-files-in-image
 > **Last modified:** unknown
-> **Fetched:** 2026-10-01 10:49 UTC
+> **Fetched:** 2026-11-01 11:08 UTC
 
 ---
 
@@ -18,7 +18,7 @@ This is a plain copy-paste from mailing list, if you have some time to turn it i
 Hi Karl,  
 let me introduce a not strictly new way but another heavily under documented buildroot feature which you can use to implement custom modifications to packages which do not require source code edits.  
 For every processed package Makefile, the buildroot tries to include a a Makefile fragment in \$(TOPDIR)/overlay/\*/\$(PKG_DIR_NAME).mk which one can use to monkey-patch internals without directly touching the package recipes.  
-For example to amend "base-files" to include a custom banner and inittab, you could create an overlay file called  
+For example to amend “base-files” to include a custom banner and inittab, you could create an overlay file called  
 
     "overlay/my-example-organization/base-files.mk"\\
 

@@ -2,7 +2,7 @@
 
 > **Source:** https://openwrt.org/docs/techref/mountd
 > **Last modified:** unknown
-> **Fetched:** 2026-10-01 10:50 UTC
+> **Fetched:** 2026-11-01 11:09 UTC
 
 ---
 
@@ -17,8 +17,8 @@ OpenWrt automount daemon, is configured in `/etc/config/mountd`
 
 ## What is mountd?
 
-- `mountd` is another [daemon](https://en.wikipedia.org/wiki/Daemon (computing)) written in [C](https://en.wikipedia.org/wiki/C (programming language)) with the ability to ...:?:
-- `mountd` replaces ...:?:... on full blown desktop distributions.
+- `mountd` is another [daemon](https://en.wikipedia.org/wiki/Daemon (computing)) written in [C](https://en.wikipedia.org/wiki/C (programming language)) with the ability to …:?:
+- `mountd` replaces …:?:… on full blown desktop distributions.
 
 ## Help with the development of mountd
 

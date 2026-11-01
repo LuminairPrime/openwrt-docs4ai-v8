@@ -2,7 +2,7 @@
 
 > **Source:** https://openwrt.org/docs/guide-developer/external_toolchain
 > **Last modified:** unknown
-> **Fetched:** 2026-10-01 10:49 UTC
+> **Fetched:** 2026-11-01 11:08 UTC
 
 ---
 
@@ -20,13 +20,14 @@ Alternatively you can download precompiled toolchain from openwrt download page 
 
 1.  Checkout OpenWrt into directory **openwrt**
 2.  Follow normal instruction for openwrt prereq
-3.  Use the utility script to setup your buildroot `   ./scripts/ext-toolchain.sh \
-                --toolchain TOOLCHAIN_FILE_LOCATION \
-                --config TARGET_NAME (example ipq806x/generic)
-      `
+3.  Use the utility script to setup your buildroot
+           ./scripts/ext-toolchain.sh \
+                    --toolchain TOOLCHAIN_FILE_LOCATION \
+                    --config TARGET_NAME (example ipq806x/generic)
+          
 4.  Use your buildroot like a normal one. Edit your config with `make menuconfig` and run `make` to compile your image
 
-If you want to update a .config to use an external toolchain you can use the `--overwrite-config`. For example:
+If you want to update a .config to use an external toolchain you can use the `–overwrite-config`. For example:
 
        ./scripts/ext-toolchain.sh \
                 --toolchain TOOLCHAIN_FILE_LOCATION \

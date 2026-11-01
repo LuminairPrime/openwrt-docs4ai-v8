@@ -1,7 +1,7 @@
 # OpenWrt Buildroot: `utils` packages
 
 > **Source:** https://github.com/openwrt/openwrt/tree/master/package/utils
-> **Generated:** 2026-10-01 10:48 UTC from commit `c1b3943`
+> **Generated:** 2026-11-01 11:07 UTC from commit `382a210`
 
 ---
 
@@ -45,6 +45,17 @@
 ## `bcm4908img`
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/utils/bcm4908img
+
+---
+
+## `bluetooth-uart`
+
+| Field | Value |
+|---|---|
+| License | GPL-2.0-only |
+| Maintainer | Satoshi Ikeuchi <satosan.ikm@gmail.com> include $(INCLUDE_DIR)/[package.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) define Package/bluetooth-uart SECTION:=utils CATEGORY:=Utilities TITLE:=Bluetooth UART attachment service DEPENDS:=+kmod-hci-u |
+
+> Source: https://github.com/openwrt/openwrt/tree/master/package/utils/bluetooth-uart
 
 ---
 
@@ -175,12 +186,6 @@
 | Source URL | https://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git/snapshot/ |
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/utils/f2fs-tools
-
----
-
-## `fbtest`
-
-> Source: https://github.com/openwrt/openwrt/tree/master/package/utils/fbtest
 
 ---
 
@@ -512,7 +517,7 @@ See `LICENSE`:
 |---|---|
 | License | ISC |
 | Maintainer | Jo-Philipp Wich <jo@mein.io> |
-| Source URL | https://github.com/jow-/ucode.git |
+| Source URL | https://github.com/ucode-lang/ucode.git |
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/utils/ucode
 

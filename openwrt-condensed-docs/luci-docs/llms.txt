@@ -1,7 +1,7 @@
 # LuCI JS API Documentation Index
-# Source: https://github.com/openwrt/luci (commit: 32775cf)
+# Source: https://github.com/openwrt/luci (commit: 5599f42)
 # Live docs: https://openwrt.github.io/luci/jsapi/
-# Generated: 2026-10-01 10:48 UTC
+# Generated: 2026-11-01 11:07 UTC
 #
 # LuCI is the OpenWrt web configuration interface.
 # This index covers its complete client-side JavaScript API.

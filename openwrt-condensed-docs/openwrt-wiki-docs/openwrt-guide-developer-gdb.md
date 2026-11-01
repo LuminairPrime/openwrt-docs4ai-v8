@@ -2,7 +2,7 @@
 
 > **Source:** https://openwrt.org/docs/guide-developer/gdb
 > **Last modified:** unknown
-> **Fetched:** 2026-10-01 10:49 UTC
+> **Fetched:** 2026-11-01 11:08 UTC
 
 ---
 
@@ -57,7 +57,7 @@ now you have a gdb shell. Set breakpoints, start program, backtrace etc.
     (gdb) c
     (gdb) bt
 
-If you want to restart the program, you'll need to set the remote path and arguments
+If you want to restart the program, you’ll need to set the remote path and arguments
 
     (gdb) set remote exec-file /usr/bin/blah
     (gdb) set args -v -x -merry-fishing

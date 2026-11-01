@@ -2,7 +2,7 @@
 
 > **Source:** https://openwrt.org/docs/guide-developer/build.mpd-full.pulse
 > **Last modified:** unknown
-> **Fetched:** 2026-10-01 10:48 UTC
+> **Fetched:** 2026-11-01 11:07 UTC
 
 ---
 
@@ -25,7 +25,7 @@ Detect the area in the Makefile involved with the full MPD installation. Add `+p
       PROVIDES:=mpd
       VARIANT:=full
 
-Edit the --disable-pulse to **--enable-pulse**
+Edit the –disable-pulse to **–enable-pulse**
 
          --disable-nfs \
          --disable-openal \

@@ -1,6 +1,6 @@
 # OpenWrt Buildroot Package Documentation Complete Reference
 
-> **Generated:** 2026-10-01 10:51 UTC
+> **Generated:** 2026-11-01 11:10 UTC
 > **Source:** https://github.com/openwrt/openwrt
 > **Contains:** 7 documents concatenated
 
@@ -426,9 +426,8 @@ $ git format-patch -p -k --no-renames --no-binary -o $OPENWRT_ROOT/package/boot/
 
 | Field | Value |
 |---|---|
-| Version | 2026.10-rc5 |
+| Version | 2026.10 |
 | Maintainer | Robert Marko <robert.marko@sartura.hr> include $(INCLUDE_DIR)/u-boot.mk include $(INCLUDE_DIR)/[package.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) include $(INCLUDE_DIR)/[kernel.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) define U-Boot/Default BUILD_TARGET:=microchipsw HIDDEN:=1 UBO |
-| Source URL | https://git.u-boot-project.org/u-boot/u-boot.git |
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/boot/uboot-microchipsw
 
@@ -438,7 +437,7 @@ $ git format-patch -p -k --no-renames --no-binary -o $OPENWRT_ROOT/package/boot/
 
 | Field | Value |
 |---|---|
-| Version | 2026.04 |
+| Version | 2026.10 |
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/boot/uboot-mvebu
 
@@ -478,7 +477,7 @@ $ git format-patch -p -k --no-renames --no-binary -o $OPENWRT_ROOT/package/boot/
 
 | Field | Value |
 |---|---|
-| Version | 2026.07 |
+| Version | 2026.10 |
 | Maintainer | Sarah Maedel <openwrt@tbspace.de> |
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/boot/uboot-rockchip
@@ -532,9 +531,9 @@ $ git format-patch -p -k --no-renames --no-binary -o $OPENWRT_ROOT/package/boot/
 
 | Field | Value |
 |---|---|
-| Version | 2026.07 |
+| Version | 2026.10 |
 | License | GPL-2.0 GPL-2.0+ |
-| Source URL | https://ftp.denx.de/pub/u-boot https://mirror.cyberbits.eu/u-boot |
+| Source URL | https://git.u-boot-project.org/u-boot/u-boot/-/releases/v$(PKG_VERSION)/downloads |
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/boot/uboot-tools
 
@@ -625,8 +624,8 @@ $ git format-patch -p -k --no-renames --no-binary -o $OPENWRT_ROOT/package/boot/
 
 | Field | Value |
 |---|---|
-| Version | 20260227 |
-| Source URL | @DEBIAN/pool/non-free-firmware/i/intel-microcode/ |
+| Version | 20260925 |
+| Source URL | https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/archive/refs/tags/ |
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/firmware/intel-microcode
 
@@ -642,7 +641,7 @@ $ git format-patch -p -k --no-renames --no-binary -o $OPENWRT_ROOT/package/boot/
 
 | Field | Value |
 |---|---|
-| Version | 20260910 |
+| Version | 20261019 |
 | Maintainer | Felix Fietkau <nbd@nbd.name> |
 | Source URL | @KERNEL/linux/kernel/firmware |
 
@@ -655,7 +654,8 @@ $ git format-patch -p -k --no-renames --no-binary -o $OPENWRT_ROOT/package/boot/
 | Field | Value |
 |---|---|
 | License | GPL-2.0-or-later |
-| Maintainer | Matt Eaton <linux@divinehawk.com> include $(INCLUDE_DIR)/[package.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) define Package/mipi-dbi-default SECTION:=firmware CATEGORY:=Firmware endef define Build/Compile endef # From https://github.com/notr |
+| Maintainer | Matt Eaton <linux@divinehawk.com> |
+| Source URL | https://github.com/notro/panel-mipi-dbi.git |
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/firmware/mipi-dbi
 
@@ -718,7 +718,7 @@ $ git format-patch -p -k --no-renames --no-binary -o $OPENWRT_ROOT/package/boot/
 
 | Field | Value |
 |---|---|
-| Version | 2026.05.30 |
+| Version | 2026.09.03 |
 | License | ISC |
 | Maintainer | Felix Fietkau <nbd@nbd.name> include $(INCLUDE_DIR)/[package.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) define Package/wireless-regdb PKGARCH:=all SECTION:=firmware CATEGORY:=Firmware URL:=https://git.kernel.org/pub/scm/linux/kernel/git/wens |
 | Source URL | @KERNEL/software/network/wireless-regdb/ |
@@ -1011,6 +1011,39 @@ Copyright (C) 2007-2020 OpenWrt.org
 ```
 
 > Source: https://github.com/openwrt/openwrt/blob/master/include/quilt.mk
+
+---
+
+## `rust-host-build.mk`
+
+```
+SPDX-License-Identifier: GPL-2.0-only
+Copyright (C) 2023 Luca Barbato and Donald Hoskins
+```
+
+> Source: https://github.com/openwrt/openwrt/blob/master/include/rust-host-build.mk
+
+---
+
+## `rust-package.mk`
+
+```
+SPDX-License-Identifier: GPL-2.0-only
+Copyright (C) 2023 Luca Barbato and Donald Hoskins
+```
+
+> Source: https://github.com/openwrt/openwrt/blob/master/include/rust-package.mk
+
+---
+
+## `rust-values.mk`
+
+```
+SPDX-License-Identifier: GPL-2.0-only
+Copyright (C) 2023 Luca Barbato and Donald Hoskins
+```
+
+> Source: https://github.com/openwrt/openwrt/blob/master/include/rust-values.mk
 
 ---
 
@@ -1379,18 +1412,6 @@ Copyright (C) 2016 LEDE Project
 
 ---
 
-## `rtl8812au-ct`
-
-| Field | Value |
-|---|---|
-| License | GPLv2 |
-| Maintainer | Ben Greear <greearb@candelatech.com> |
-| Source URL | https://github.com/greearb/rtl8812AU_8821AU_linux.git |
-
-> Source: https://github.com/openwrt/openwrt/tree/master/package/kernel/rtl8812au-ct
-
----
-
 ## `trelay`
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/kernel/trelay
@@ -1489,9 +1510,9 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 2.15.0 |
+| Version | 2.15.1 |
 | License | MIT |
-| Source URL | https://codeload.github.com/akheron/$(PKG_NAME)/tar.gz/v$(PKG_VERSION)? |
+| Source URL | https://github.com/akheron/$(PKG_NAME)/releases/download/v$(PKG_VERSION) |
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/libs/jansson
 
@@ -1501,7 +1522,7 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 1.7.0 |
+| Version | 1.8.0 |
 | Maintainer | Tony Ambardar <itugrok@yahoo.com> |
 | Source URL | https://github.com/libbpf/libbpf |
 
@@ -1538,12 +1559,24 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 2.1.12 |
+| Version | 2.1.13 |
 | License | BSD-3-Clause |
 | Maintainer | Jo-Philipp Wich <jo@mein.io> |
 | Source URL | https://github.com/libevent/libevent/releases/download/release-$(PKG_VERSION)-stable |
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/libs/libevent2
+
+---
+
+## `libffi`
+
+| Field | Value |
+|---|---|
+| Version | 3.8.0 |
+| License | MIT |
+| Source URL | https://github.com/libffi/libffi/releases/download/v$(PKG_VERSION) |
+
+> Source: https://github.com/openwrt/openwrt/tree/master/package/libs/libffi
 
 ---
 
@@ -1564,10 +1597,10 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 0.18 |
+| Version | 0.19 |
 | License | MIT |
 | Maintainer | Felix Fietkau <nbd@nbd.name> |
-| Source URL | https://s3.amazonaws.com/json-c_releases/releases/ |
+| Source URL | https://github.com/json-c/json-c/releases/download/json-c-$(PKG_VERSION)-20260627 |
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/libs/libjson-c
 
@@ -1602,7 +1635,7 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 1.1.0 |
+| Version | 1.1.1 |
 | License | GPL-2.0-or-later |
 | Maintainer | Jo-Philipp Wich <jo@mein.io> |
 | Source URL | https://www.netfilter.org/projects/libnetfilter_conntrack/files |
@@ -1628,7 +1661,7 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 1.3.1 |
+| Version | 1.3.2 |
 | License | GPL-2.0-or-later |
 | Maintainer | Steven Barth <steven@midlink.org> |
 | Source URL | https://netfilter.org/projects/$(PKG_NAME)/files |
@@ -1708,6 +1741,18 @@ Copyright (C) 2016 LEDE Project
 | Source URL | https://github.com/SELinuxProject/selinux/releases/download/$(PKG_VERSION) |
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/libs/libsepol
+
+---
+
+## `libstd-rust`
+
+| Field | Value |
+|---|---|
+| License | Apache-2.0 MIT |
+| Maintainer | Daniel Golle <daniel@makrotopia.org> |
+| Source URL | https://static.rust-lang.org/dist/ |
+
+> Source: https://github.com/openwrt/openwrt/tree/master/package/libs/libstd-rust
 
 ---
 
@@ -1800,7 +1845,7 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 2.15.3 |
+| Version | 2.15.4 |
 | License | MIT |
 | Source URL | @GNOME/libxml2/$(basename $(PKG_VERSION)) |
 
@@ -1873,7 +1918,7 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 3.5.8 |
+| Version | 3.5.9 |
 | License | Apache-2.0 |
 | Maintainer | Eneas U de Queiroz <cotequeiroz@gmail.com> |
 | Source URL | https://www.openssl.org/source/ https://www.openssl.org/source/old/$(PKG_BASE)/ https://github.com/openssl/openssl/relea |
@@ -1886,7 +1931,7 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 10.47 |
+| Version | 10.49 |
 | License | BSD-3-Clause |
 | Maintainer | Shane Peelar <lookatyouhacker@gmail.com> |
 | Source URL | https://github.com/PCRE2Project/pcre2/releases/download/$(PKG_NAME)-$(PKG_VERSION) |
@@ -1980,7 +2025,7 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 5.9.2 |
+| Version | 5.9.4 |
 | License | GPL-3.0-or-later |
 | Maintainer | Eneas U de Queiroz <cotequeiroz@gmail.com> |
 | Source URL | https://github.com/wolfSSL/wolfssl/archive/v$(PKG_REAL_VERSION) |
@@ -1993,9 +2038,9 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 1.3.2 |
+| Version | 2.3.3 |
 | License | Zlib |
-| Source URL | https://github.com/madler/zlib/releases/download/v$(PKG_VERSION) |
+| Source URL | https://github.com/zlib-ng/zlib-ng.git |
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/libs/zlib
 
@@ -2289,6 +2334,17 @@ Copyright (C) 2016 LEDE Project
 
 ---
 
+## `bluetooth-uart`
+
+| Field | Value |
+|---|---|
+| License | GPL-2.0-only |
+| Maintainer | Satoshi Ikeuchi <satosan.ikm@gmail.com> include $(INCLUDE_DIR)/[package.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) define Package/bluetooth-uart SECTION:=utils CATEGORY:=Utilities TITLE:=Bluetooth UART attachment service DEPENDS:=+kmod-hci-u |
+
+> Source: https://github.com/openwrt/openwrt/tree/master/package/utils/bluetooth-uart
+
+---
+
 ## `bsdiff`
 
 | Field | Value |
@@ -2416,12 +2472,6 @@ Copyright (C) 2016 LEDE Project
 | Source URL | https://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git/snapshot/ |
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/utils/f2fs-tools
-
----
-
-## `fbtest`
-
-> Source: https://github.com/openwrt/openwrt/tree/master/package/utils/fbtest
 
 ---
 
@@ -2753,7 +2803,7 @@ See `LICENSE`:
 |---|---|
 | License | ISC |
 | Maintainer | Jo-Philipp Wich <jo@mein.io> |
-| Source URL | https://github.com/jow-/ucode.git |
+| Source URL | https://github.com/ucode-lang/ucode.git |
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/utils/ucode
 

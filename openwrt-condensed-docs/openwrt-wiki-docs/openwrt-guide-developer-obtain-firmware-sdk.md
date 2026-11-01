@@ -2,7 +2,7 @@
 
 > **Source:** https://openwrt.org/docs/guide-developer/obtain.firmware.sdk
 > **Last modified:** unknown
-> **Fetched:** 2026-10-01 10:49 UTC
+> **Fetched:** 2026-11-01 11:08 UTC
 
 ---
 
@@ -19,7 +19,7 @@ Reasons for using the SDK are:
 
 ## Obtain SDK
 
-You can either download an already compiled SDK, or compile it yourself by using the "make menuconfig" command.
+You can either download an already compiled SDK, or compile it yourself by using the “make menuconfig” command.
 
 #### Prerequisites
 
@@ -137,6 +137,6 @@ See [Creating packages](/docs/guide-developer/packages)
 
 :!: Some SDK versions have bugs.
 
-Bug: BB SDK for BRCM2708: wants to compile with "ccache_cc" see <https://dev.openwrt.org/ticket/13949>
+Bug: BB SDK for BRCM2708: wants to compile with “ccache_cc” see <https://dev.openwrt.org/ticket/13949>
 
 Bug: BB SDK for BRCM2708: static compilation broken

@@ -2,7 +2,7 @@
 module: procd
 title: procd init.d API
 source: package/system/procd/files/procd.sh
-generated: 2026-10-01 10:48 UTC
+generated: 2026-11-01 11:07 UTC
 ---
 
 # procd init.d API Reference
@@ -36,6 +36,7 @@ pidfile: file name to write pid into
 stdout: boolean whether to redirect commands stdout to syslog (default: 0)
 stderr: boolean whether to redirect commands stderr to syslog (default: 0)
 facility: syslog facility used when logging to syslog (default: daemon)
+vrf: bind all sockets of the service to this VRF device
 
 No space separation is done for arrays/tables - use one function argument per command line argument
 

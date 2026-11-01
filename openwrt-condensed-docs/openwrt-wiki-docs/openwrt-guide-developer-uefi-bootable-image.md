@@ -2,7 +2,7 @@
 
 > **Source:** https://openwrt.org/docs/guide-developer/uefi-bootable-image
 > **Last modified:** unknown
-> **Fetched:** 2026-10-01 10:50 UTC
+> **Fetched:** 2026-11-01 11:09 UTC
 
 ---
 
@@ -11,7 +11,7 @@
 
 ## Introduction
 
-UEFI boot has been required for years now, boards that only support UEFI are common, and Intel has stated back in 2017 that "legacy" BIOS will no longer be supported after 2020.[^1][^2]
+UEFI boot has been required for years now, boards that only support UEFI are common, and Intel has stated back in 2017 that “legacy” BIOS will no longer be supported after 2020.[^1][^2]
 
 To accommodate this, the OpenWrt build system generates UEFI bootable images.
 

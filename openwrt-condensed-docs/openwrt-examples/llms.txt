@@ -1,6 +1,6 @@
 # OpenWrt Curated LuCI Application Examples
 # Source: https://github.com/openwrt/luci/tree/master/applications
-# Generated: 2026-10-01 10:48 UTC from LuCI commit 32775cf
+# Generated: 2026-11-01 11:07 UTC from LuCI commit 5599f42
 #
 # Four apps selected for distinct pedagogical value. Together they cover the
 # full range of modern LuCI development patterns. All files are raw upstream
@@ -18,9 +18,10 @@
 ## luci-app-example
 # Pattern: Hello world / baseline — minimum viable app; ucode<->JS bridge, ACL, UCI form, rpcd scaffolding
 # Source: https://github.com/openwrt/luci/tree/master/applications/luci-app-example
-# Files: 1 .uc (ucode backend), 5 .js (JavaScript frontend)
+# Files: 1 .uc (ucode backend), 6 .js (JavaScript frontend)
 #
 # File tree:
+#   [js]     htdocs/luci-static/resources/view/example/file-jsonmap.js
 #   [js]     htdocs/luci-static/resources/view/example/form.js
 #   [js]     htdocs/luci-static/resources/view/example/htmlview.js
 #   [js]     htdocs/luci-static/resources/view/example/rpc-jsonmap-tablesection.js
@@ -28,6 +29,7 @@
 #   [js]     htdocs/luci-static/resources/view/example/rpc.js
 #   [ucode]  root/usr/share/rpcd/ucode/example.uc
 #
+- [luci-app-example/htdocs/luci-static/resources/view/example/file-jsonmap.js](/openwrt-examples/luci-app-example/htdocs/luci-static/resources/view/example/file-jsonmap.js): luci-app-example — JavaScript frontend
 - [luci-app-example/htdocs/luci-static/resources/view/example/form.js](/openwrt-examples/luci-app-example/htdocs/luci-static/resources/view/example/form.js): luci-app-example — JavaScript frontend
 - [luci-app-example/htdocs/luci-static/resources/view/example/htmlview.js](/openwrt-examples/luci-app-example/htdocs/luci-static/resources/view/example/htmlview.js): luci-app-example — JavaScript frontend
 - [luci-app-example/htdocs/luci-static/resources/view/example/rpc-jsonmap-tablesection.js](/openwrt-examples/luci-app-example/htdocs/luci-static/resources/view/example/rpc-jsonmap-tablesection.js): luci-app-example — JavaScript frontend

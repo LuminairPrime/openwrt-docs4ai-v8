@@ -2,7 +2,7 @@
 module: log
 title: ucode module - log
 source: https://github.com/jow-/ucode/blob/master/lib/log.c
-generated: 2026-10-01 10:48 UTC from commit cef095d
+generated: 2026-11-01 11:07 UTC from commit a2c42ea
 ---
 
 # ucode module: `log`

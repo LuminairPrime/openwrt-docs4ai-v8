@@ -2,7 +2,7 @@
 
 > **Source:** https://openwrt.org/docs/guide-developer/adding_new_device
 > **Last modified:** unknown
-> **Fetched:** 2026-10-01 10:48 UTC
+> **Fetched:** 2026-11-01 11:07 UTC
 
 ---
 
@@ -93,7 +93,7 @@ After edit the files above, you need to touch the makefiles
 ## Patches
 
 The patches-\* subdirectories contain the kernel patches applied for every target.  
-All patches should be named 'NNN-lowercase_shortname.patch' and sorted into the following categories:
+All patches should be named ‘NNN-lowercase_shortname.patch’ and sorted into the following categories:
 
 **0xx** - upstream backports  
 **1xx** - code awaiting upstream merge  
@@ -119,7 +119,7 @@ Test firmware images without writing them to flash by using ramdisk images.
 
 In **make menuconfig** select **Target Images** and then you can select the **ramdisk** option.
 
-This will create an image with kernel + initramfs, that will have **initramfs** in the name. The resulting image can be loaded in the device through the bootloader's tftp function and should boot to a prompt without relying on flash/filesystem support.
+This will create an image with kernel + initramfs, that will have **initramfs** in the name. The resulting image can be loaded in the device through the bootloader’s tftp function and should boot to a prompt without relying on flash/filesystem support.
 
 ## Tips and tricks
 
@@ -166,7 +166,7 @@ With [nmrpflash](https://github.com/jclehner/nmrpflash) many Netgear devices can
 
 ### Collecting relevant data
 
-On [WikiDevi](https://wikidevi.com/wiki/Main_Page) lots of information can be found, e.g. the FCC ID is very useful when searching for documentation, datasheets and internal photo's (to be able to distinguish used chips without having to open the casing).
+On [WikiDevi](https://wikidevi.com/wiki/Main_Page) lots of information can be found, e.g. the FCC ID is very useful when searching for documentation, datasheets and internal photo’s (to be able to distinguish used chips without having to open the casing).
 
 Typically one can use the following commands:
 

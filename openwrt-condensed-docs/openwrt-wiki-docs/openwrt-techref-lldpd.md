@@ -2,7 +2,7 @@
 
 > **Source:** https://openwrt.org/docs/techref/lldpd
 > **Last modified:** unknown
-> **Fetched:** 2026-10-01 10:50 UTC
+> **Fetched:** 2026-11-01 11:09 UTC
 
 ---
 
@@ -14,7 +14,7 @@ The goal of LLDP is to provide an inter-vendor compatible mechanism to deliver L
 
 An implementation of IEEE 802.1ab
 
-lldpd (Link Layer Discovery Protocol daemon) daemon providing an industry standard protocol designed to supplant proprietary Link-Layer protocols such as Extreme's EDP (Extreme Discovery Protocol) and CDP (Cisco Discovery Protocol).
+lldpd (Link Layer Discovery Protocol daemon) daemon providing an industry standard protocol designed to supplant proprietary Link-Layer protocols such as Extreme’s EDP (Extreme Discovery Protocol) and CDP (Cisco Discovery Protocol).
 
 # Installation & Configuration
 

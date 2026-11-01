@@ -2,7 +2,7 @@
 
 > **Source:** https://openwrt.org/docs/techref/wireless.modes
 > **Last modified:** unknown
-> **Fetched:** 2026-10-01 10:51 UTC
+> **Fetched:** 2026-11-01 11:10 UTC
 
 ---
 
@@ -18,7 +18,7 @@ has a section with `Supported interface modes`
 
 ## AP
 
-AP ... Access Point Also called "master" mode.
+AP … Access Point Also called “master” mode.
 
 ## AP/vlan
 
@@ -56,5 +56,5 @@ Alternative name: managed mode Mode when connected to an AP.
 
 ## Links
 
-     * Mode list taken from [[http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/tree/include/uapi/linux/nl80211.h|include/uapi/linux/nl80211.h]]
-     * linux-wireless mailing list
+- Mode list taken from [include/uapi/linux/nl80211.h](http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/tree/include/uapi/linux/nl80211.h)
+- linux-wireless mailing list

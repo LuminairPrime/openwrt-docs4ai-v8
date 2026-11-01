@@ -2,7 +2,7 @@
 
 Condensed OpenWrt documentation, optimized for AI LLMs and developers.
 
-*Last updated: 2026-10-01 10:51 UTC*
+*Last updated: 2026-11-01 11:10 UTC*
 
 ## Quick Start
 

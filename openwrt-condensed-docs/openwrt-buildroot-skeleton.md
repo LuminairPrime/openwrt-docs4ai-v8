@@ -99,6 +99,9 @@
 ## `prereq-build.mk`
 ## `prereq.mk`
 ## `quilt.mk`
+## `rust-host-build.mk`
+## `rust-package.mk`
+## `rust-values.mk`
 ## `subdir.mk`
 ## `target.mk`
 ## `toolchain-build.mk`
@@ -133,7 +136,6 @@
 ## `r8127`
 ## `r8168`
 ## `rtc-rv5c386a`
-## `rtl8812au-ct`
 ## `trelay`
 ## `ubnt-ledbar`
 ## `ubootenv-nvram`
@@ -149,6 +151,7 @@
 ## `libbsd`
 ## `libcap`
 ## `libevent2`
+## `libffi`
 ## `libiconv-full`
 ## `libjson-c`
 ## `libmd`
@@ -162,6 +165,7 @@
 ## `libselinux`
 ## `libsemanage`
 ## `libsepol`
+## `libstd-rust`
 ## `libtool`
 ## `libtraceevent`
 ## `libtracefs`
@@ -215,6 +219,7 @@
 ## `audit`
 ## `bcm27xx-utils`
 ## `bcm4908img`
+## `bluetooth-uart`
 ## `bsdiff`
 ## `busybox`
 ## `bzip2`
@@ -226,7 +231,6 @@
 ## `dtc`
 ## `e2fsprogs`
 ## `f2fs-tools`
-## `fbtest`
 ## `firmware-utils`
 ## `fitblk`
 ## `fritz-tools`

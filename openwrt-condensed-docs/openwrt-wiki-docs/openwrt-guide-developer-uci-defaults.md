@@ -2,7 +2,7 @@
 
 > **Source:** https://openwrt.org/docs/guide-developer/uci-defaults
 > **Last modified:** unknown
-> **Fetched:** 2026-10-01 10:50 UTC
+> **Fetched:** 2026-11-01 11:09 UTC
 
 ---
 

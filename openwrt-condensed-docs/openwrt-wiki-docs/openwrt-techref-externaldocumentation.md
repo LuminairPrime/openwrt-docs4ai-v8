@@ -2,7 +2,7 @@
 
 > **Source:** https://openwrt.org/docs/techref/externaldocumentation
 > **Last modified:** unknown
-> **Fetched:** 2026-10-01 10:50 UTC
+> **Fetched:** 2026-11-01 11:09 UTC
 
 ---
 
@@ -75,7 +75,7 @@ Official documentation: <http://www.samba.org/samba/docs/>
 
 ### µHTTPd (New BSD License)
 
-Since 10.03 'Backfire' OpenWrt utilizes µHTTPd instead of httpd included in Busybox. <https://dev.openwrt.org/browser/trunk/package/uhttpd/> (install `uhttpd`)
+Since 10.03 ‘Backfire’ OpenWrt utilizes µHTTPd instead of httpd included in Busybox. <https://dev.openwrt.org/browser/trunk/package/uhttpd/> (install `uhttpd`)
 
 ### httpd (Busybox) (GPLv2)
 

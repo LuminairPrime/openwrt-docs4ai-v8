@@ -2,7 +2,7 @@
 
 > **Source:** https://openwrt.org/docs/techref/filesystems.network
 > **Last modified:** unknown
-> **Fetched:** 2026-10-01 10:50 UTC
+> **Fetched:** 2026-11-01 11:09 UTC
 
 ---
 
@@ -35,4 +35,4 @@ Files can be provided by other means: see [filesharing](/doc/howto/filesharing)
 
 :FIXME:
 
-The Filesystems mentioned, support varying security. Accessible via TCP often means support for tcp-wrappers (libwrap). Blacklists/Whitelists are sometimes possible. Authentication via ldap ....
+The Filesystems mentioned, support varying security. Accessible via TCP often means support for tcp-wrappers (libwrap). Blacklists/Whitelists are sometimes possible. Authentication via ldap ….

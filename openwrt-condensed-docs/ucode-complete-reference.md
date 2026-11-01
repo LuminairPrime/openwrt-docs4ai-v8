@@ -1,8 +1,8 @@
 # ucode Complete Reference
 
-> **Generated:** 2026-10-01 10:51 UTC
+> **Generated:** 2026-11-01 11:10 UTC
 > **Source:** https://github.com/jow-/ucode
-> **Contains:** 15 documents concatenated
+> **Contains:** 17 documents concatenated
 
 ---
 
@@ -4411,6 +4411,958 @@ trunc(-0.0, true); // -0.0
 
 ---
 
+# ucode module: `netaddr`
+
+---
+
+<a name="module_netaddr"></a>
+
+## netaddr
+# Network Address
+
+The `netaddr` module provides functions and the `netaddr.range` object type
+for parsing, validating and manipulating IP addresses, network prefixes and
+MAC addresses.
+
+Address ranges are represented by `netaddr.range` instances which carry the
+address, its family and a prefix size (CIDR notation). Instances are
+created with the `new()`, `IPv4()`, `IPv6()` or `MAC()` functions:
+
+  ```javascript
+  import * as netaddr from 'netaddr';
+
+  const addr = netaddr.new('10.24.0.1/24');
+  const addr = netaddr.new('10.24.0.1/255.255.255.0');
+  const addr = netaddr.new('10.24.0.1', '255.255.255.0');  // separate netmask
+  const addr = netaddr.new('10.24.0.1/24', 16);            // override netmask
+
+  const addr6 = netaddr.new('fe80::221:63ff:fe75:aa17/64');
+  const addr6 = netaddr.new('fe80::221:63ff:fe75:aa17/ffff:ffff:ffff:ffff::');
+
+  const mac = netaddr.new('00:11:22:cc:dd:ee');
+  const mac = netaddr.MAC('C0:B6:F9:00:00:00/24');
+  ```
+
+The `checkv4()`, `checkv6()` and `checkmac()` functions provide
+non-throwing validation, returning the canonical string representation of
+the given address or `null` if the argument is not a valid address of the
+respective family:
+
+  ```javascript
+  netaddr.checkv4('127.0.0.1');  // "127.0.0.1"
+  netaddr.checkv6('::1');        // "::1"
+  netaddr.checkmac('00:11:22:cc:dd:ee');  // "00:11:22:CC:DD:EE"
+  netaddr.checkv4('nonsense');   // null
+  ```
+
+* [netaddr](#module_netaddr)
+    * _instance_
+        * [.new(address, [netmask])](#module_netaddr+new) ⇒ [`range`](#module_netaddr.range)
+        * [.v4(address, [netmask])](#module_netaddr+v4) ⇒ [`range`](#module_netaddr.range)
+        * [.v6(address, [netmask], [scope])](#module_netaddr+v6) ⇒ [`range`](#module_netaddr.range)
+        * [.mac(address, [netmask])](#module_netaddr+mac) ⇒ [`range`](#module_netaddr.range)
+        * [.checkv4(address)](#module_netaddr+checkv4) ⇒ `string`
+        * [.checkv6(address)](#module_netaddr+checkv6) ⇒ `string`
+        * [.checkmac(address)](#module_netaddr+checkmac) ⇒ `string`
+    * _static_
+        * [.range](#module_netaddr.range)
+            * [.is4()](#module_netaddr.range+is4) ⇒ `boolean`
+            * [.is4rfc1918()](#module_netaddr.range+is4rfc1918) ⇒ `boolean`
+            * [.is4linklocal()](#module_netaddr.range+is4linklocal) ⇒ `boolean`
+            * [.is6()](#module_netaddr.range+is6) ⇒ `boolean`
+            * [.is6linklocal()](#module_netaddr.range+is6linklocal) ⇒ `boolean`
+            * [.is6mapped4()](#module_netaddr.range+is6mapped4) ⇒ `boolean`
+            * [.ismac()](#module_netaddr.range+ismac) ⇒ `boolean`
+            * [.ismaclocal()](#module_netaddr.range+ismaclocal) ⇒ `boolean`
+            * [.ismacmcast()](#module_netaddr.range+ismacmcast) ⇒ `boolean`
+            * [.lower(addr)](#module_netaddr.range+lower) ⇒ `boolean`
+            * [.higher(addr)](#module_netaddr.range+higher) ⇒ `boolean`
+            * [.equal(addr)](#module_netaddr.range+equal) ⇒ `boolean`
+            * [.prefix([mask])](#module_netaddr.range+prefix) ⇒ `number`
+            * [.network([mask])](#module_netaddr.range+network) ⇒ [`range`](#module_netaddr.range)
+            * [.mask([mask])](#module_netaddr.range+mask) ⇒ [`range`](#module_netaddr.range)
+            * [.broadcast([mask])](#module_netaddr.range+broadcast) ⇒ [`range`](#module_netaddr.range)
+            * [.scoped()](#module_netaddr.range+scoped) ⇒ [`range`](#module_netaddr.range)
+            * [.unscoped()](#module_netaddr.range+unscoped) ⇒ [`range`](#module_netaddr.range)
+            * [.tomac()](#module_netaddr.range+tomac) ⇒ [`range`](#module_netaddr.range)
+            * [.tolinklocal()](#module_netaddr.range+tolinklocal) ⇒ [`range`](#module_netaddr.range)
+            * [.contains(addr)](#module_netaddr.range+contains) ⇒ `boolean`
+            * [.add(amount, [inplace])](#module_netaddr.range+add) ⇒ [`range`](#module_netaddr.range) \| `boolean` \| `null`
+            * [.sub(amount, [inplace])](#module_netaddr.range+sub) ⇒ [`range`](#module_netaddr.range) \| `boolean` \| `null`
+            * [.minhost()](#module_netaddr.range+minhost) ⇒ [`range`](#module_netaddr.range)
+            * [.maxhost()](#module_netaddr.range+maxhost) ⇒ [`range`](#module_netaddr.range)
+            * [.string()](#module_netaddr.range+string) ⇒ `string`
+            * [.tostring()](#module_netaddr.range+tostring) ⇒ `string`
+            * [.__get__(key)](#module_netaddr.range+__get__) ⇒ `number` \| `string` \| `null`
+            * [.__set__(key, value)](#module_netaddr.range+__set__) ⇒ `null`
+
+<a name="module_netaddr+new"></a>
+
+### netaddr.new(address, [netmask]) ⇒ [`range`](#module_netaddr.range)
+Construct a new `netaddr.range` instance, auto-detecting the address family.
+
+Raises a runtime exception if the given argument does not represent a
+valid address or if the given optional netmask is of a different family.
+
+**Kind**: instance method of [`netaddr`](#module_netaddr)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| address | `string` \| `number` \| `Array.<number>` \| `object` | A valid IPv4 or IPv6 address, optionally with prefix size (CIDR notation) or netmask separated by slash, an unsigned number, an array of bytes, or a sockaddr-like object (see below). Numbers are interpreted as MAC addresses, except when used with the [v4](#module_netaddr+v4) or [v6](#module_netaddr+v6) constructors. The address family of byte arrays is determined by their length: `4` for IPv4, `6` for MAC and `16` for IPv6. A sockaddr-like object has the following properties: - `address` (string, mandatory): the address value - `family` (number, optional): `AF_INET` (2), `AF_INET6` (10) or   `AF_PACKET` (17, MAC); guessed from `address` if omitted - `interface` (string|number, optional): scope for `AF_INET6` addresses,   either an interface name or index |
+| [netmask] | `string` \| `number` | A valid IPv4 or IPv6 netmask or a number containing a prefix size in bits (`0..32` for IPv4, `0..128` for IPv6). Overrides the mask embedded in the first argument if specified. |
+
+**Example**  
+```js
+const addr = netaddr.new('10.24.0.1/24');
+const addr = netaddr.new('10.24.0.1/255.255.255.0');
+const addr = netaddr.new('10.24.0.1', '255.255.255.0');  // separate netmask
+const addr = netaddr.new('10.24.0.1/24', 16);            // override netmask
+
+const addr6 = netaddr.new('fe80::221:63ff:fe75:aa17/64');
+const addr6 = netaddr.new('fe80::221:63ff:fe75:aa17/ffff:ffff:ffff:ffff::');
+
+const mac = netaddr.new('00:11:22:cc:dd:ee');
+const mac = netaddr.new(0x001122ccddeeff);
+
+const addr = netaddr.new([ 10, 24, 0, 1 ]);          // IPv4
+const addr6 = netaddr.new([ 0xfe, 0x80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 ]);
+
+const addr = netaddr.new({ address: '10.24.0.1' });  // family guessed
+const addr = netaddr.new({ family: 2, address: '10.24.0.1' });
+const addr6 = netaddr.new({ family: 10, address: 'fe80::1', interface: 'lo' });
+```
+<a name="module_netaddr+v4"></a>
+
+### netaddr.v4(address, [netmask]) ⇒ [`range`](#module_netaddr.range)
+Construct a new IPv4 `netaddr.range` instance.
+
+Raises a runtime exception if the given argument does not represent a
+valid IPv4 address or if the given optional netmask is of a different
+family.
+
+**Kind**: instance method of [`netaddr`](#module_netaddr)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| address | `string` \| `number` \| `Array.<number>` \| `object` | A valid IPv4 address, optionally with prefix size (CIDR notation) or netmask separated by slash, an unsigned number representing the address in host byte order, an array of exactly `4` bytes, or a sockaddr-like object with `family` `AF_INET` (or an address guessed as IPv4). |
+| [netmask] | `string` \| `number` | A valid IPv4 netmask or a number containing a prefix size between `0` and `32` bit. Overrides the mask embedded in the first argument if specified. |
+
+**Example**  
+```js
+const addr = netaddr.IPv4('10.24.0.1/24');
+const addr = netaddr.IPv4('10.24.0.1/255.255.255.0');
+const addr = netaddr.IPv4('10.24.0.1', '255.255.255.0');  // separate netmask
+const addr = netaddr.IPv4('10.24.0.1/24', 16);            // override netmask
+```
+<a name="module_netaddr+v6"></a>
+
+### netaddr.v6(address, [netmask], [scope]) ⇒ [`range`](#module_netaddr.range)
+Construct a new IPv6 `netaddr.range` instance.
+
+Raises a runtime exception if the given argument does not represent a
+valid IPv6 address or if the given optional netmask is of a different
+family.
+
+**Kind**: instance method of [`netaddr`](#module_netaddr)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| address | `string` \| `number` \| `Array.<number>` \| `object` | A valid IPv6 address, optionally with prefix size (CIDR notation) or netmask separated by slash, an unsigned number representing the last 32 bit of the address, an array of exactly `16` bytes, or a sockaddr-like object with `family` `AF_INET6` (or an address guessed as IPv6), optionally carrying an `interface` scope. |
+| [netmask] | `string` \| `number` | A valid IPv6 netmask or a number containing a prefix size between `0` and `128` bit. Overrides the mask embedded in the first argument if specified. |
+| [scope] | `string` \| `number` | An optional address scope for link-local addresses (`fe80::/10`), either an interface name or numeric index. |
+
+**Example**  
+```js
+const addr6 = netaddr.IPv6('fe80::221:63ff:fe75:aa17/64');
+const addr6 = netaddr.IPv6('fe80::221:63ff:fe75:aa17/ffff:ffff:ffff:ffff::');
+const addr6 = netaddr.IPv6('fe80::221:63ff:fe75:aa17', 'ffff:ffff:ffff:ffff::');
+const addr6 = netaddr.IPv6('fe80::221:63ff:fe75:aa17/64', 128);  // override
+const addr6 = netaddr.IPv6('fe80::221:63ff:fe75:aa17', 64, 'eth0');
+```
+<a name="module_netaddr+mac"></a>
+
+### netaddr.mac(address, [netmask]) ⇒ [`range`](#module_netaddr.range)
+Construct a new MAC `netaddr.range` instance.
+
+Raises a runtime exception if the given argument does not represent a
+valid ethernet MAC address or if the given optional mask is of a
+different family.
+
+**Kind**: instance method of [`netaddr`](#module_netaddr)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| address | `string` \| `number` \| `Array.<number>` \| `object` | A valid ethernet MAC address, optionally with prefix size (CIDR notation) or mask separated by slash, an unsigned number representing the last 32 bit of the address, an array of exactly `6` bytes, or a sockaddr-like object with `family` `AF_PACKET`. |
+| [netmask] | `string` \| `number` | A valid MAC address mask or a number containing a prefix size between `0` and `48` bit. Overrides the mask embedded in the first argument if specified. |
+
+**Example**  
+```js
+const intel_macs = netaddr.MAC('C0:B6:F9:00:00:00/24');
+const intel_macs = netaddr.MAC('C0:B6:F9:00:00:00/FF:FF:FF:0:0:0');
+const intel_macs = netaddr.MAC('C0:B6:F9:00:00:00', 'FF:FF:FF:0:0:0');
+const intel_macs = netaddr.MAC('C0:B6:F9:00:00:00/24', 48);  // override mask
+```
+<a name="module_netaddr+checkv4"></a>
+
+### netaddr.checkv4(address) ⇒ `string`
+Verify an IPv4 address.
+
+Checks whether the given argument is a preexisting `netaddr.range` IPv4 address
+instance or a string literal convertible to an IPv4 address and returns a
+plain string containing the canonical representation of the address.
+
+Returns `null` if the argument is not a valid IPv4 address. This function
+is intended to aid in safely verifying address literals without having to
+deal with exceptions.
+
+**Kind**: instance method of [`netaddr`](#module_netaddr)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| address | `string` \| [`range`](#module_netaddr.range) | A valid IPv4 address or existing `netaddr.range` IPv4 instance. |
+
+**Example**  
+```js
+netaddr.checkv4(netaddr.new('127.0.0.1'));  // "127.0.0.1"
+netaddr.checkv4('127.0.0.1');          // "127.0.0.1"
+netaddr.checkv4('nonsense');           // null
+netaddr.checkv4(123);                  // null
+netaddr.checkv4(null);                 // null
+```
+<a name="module_netaddr+checkv6"></a>
+
+### netaddr.checkv6(address) ⇒ `string`
+Verify an IPv6 address.
+
+Checks whether the given argument is a preexisting `netaddr.range` IPv6 address
+instance or a string literal convertible to an IPv6 address and returns a
+plain string containing the canonical representation of the address.
+
+Returns `null` if the argument is not a valid IPv6 address. This function
+is intended to aid in safely verifying address literals without having to
+deal with exceptions.
+
+**Kind**: instance method of [`netaddr`](#module_netaddr)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| address | `string` \| [`range`](#module_netaddr.range) | A valid IPv6 address or existing `netaddr.range` IPv6 instance. |
+
+**Example**  
+```js
+netaddr.checkv6(netaddr.new('0:0:0:0:0:0:0:1'));  // "::1"
+netaddr.checkv6('0:0:0:0:0:0:0:1');          // "::1"
+netaddr.checkv6('nonsense');                 // null
+netaddr.checkv6(123);                        // null
+netaddr.checkv6(null);                       // null
+```
+<a name="module_netaddr+checkmac"></a>
+
+### netaddr.checkmac(address) ⇒ `string`
+Verify an ethernet MAC address.
+
+Checks whether the given argument is a preexisting `netaddr.range` MAC address
+instance or a string literal convertible to an ethernet MAC and returns a
+plain string containing the canonical representation of the address.
+
+Returns `null` if the argument is not a valid MAC address. This function
+is intended to aid in safely verifying address literals without having to
+deal with exceptions.
+
+**Kind**: instance method of [`netaddr`](#module_netaddr)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| address | `string` \| [`range`](#module_netaddr.range) | A valid MAC address or existing `netaddr.range` MAC instance. |
+
+**Example**  
+```js
+netaddr.checkmac(netaddr.new('00-11-22-cc-dd-ee'));  // "00:11:22:CC:DD:EE"
+netaddr.checkmac('00:11:22:cc:dd:ee');          // "00:11:22:CC:DD:EE"
+netaddr.checkmac('nonsense');                   // null
+netaddr.checkmac(123);                          // null
+netaddr.checkmac(null);                         // null
+```
+<a name="module_netaddr.range"></a>
+
+### netaddr.range
+**Kind**: static class of [`netaddr`](#module_netaddr)  
+**See**
+
+- [new()](#module_netaddr+new)
+- [v4()](#module_netaddr+v4)
+- [v6()](#module_netaddr+v6)
+- [mac()](#module_netaddr+mac)
+
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| bits | `number` | The prefix size in bits (read/write). `32` for IPv4, `128` for IPv6, `48` for MAC addresses. |
+| family | `number` | The address family (read-only): `4` for IPv4, `6` for IPv6, `1` for MAC addresses. |
+| scope | `number` | The address scope as a numeric interface index (read/write). Only meaningful for IPv6 and MAC address instances. |
+| scopeid | `string` | The address scope as an interface name (read/write). Accepts an interface name or numeric index for assignment. `null` if no scope is set. Only meaningful for IPv6 and MAC address instances. |
+| netmask | `string` | The netmask as a string, e.g. `"255.255.255.0"` (read-only). |
+| host | [`range`](#module_netaddr.range) | The host address as a new range with a full-width prefix (read-only). |
+| mapped4 | [`range`](#module_netaddr.range) | The mapped IPv4 address as a new range, or `null` if the instance is not an IPv6 mapped IPv4 address (read-only). |
+| unscopename | `string` | The interface name of the address scope, or an empty string if no scope is set (read-only). |
+| size | `number` | The number of addresses in this range, or `null` if the value does not fit into a 64 bit signed integer (read-only). |
+
+* [.range](#module_netaddr.range)
+    * [.is4()](#module_netaddr.range+is4) ⇒ `boolean`
+    * [.is4rfc1918()](#module_netaddr.range+is4rfc1918) ⇒ `boolean`
+    * [.is4linklocal()](#module_netaddr.range+is4linklocal) ⇒ `boolean`
+    * [.is6()](#module_netaddr.range+is6) ⇒ `boolean`
+    * [.is6linklocal()](#module_netaddr.range+is6linklocal) ⇒ `boolean`
+    * [.is6mapped4()](#module_netaddr.range+is6mapped4) ⇒ `boolean`
+    * [.ismac()](#module_netaddr.range+ismac) ⇒ `boolean`
+    * [.ismaclocal()](#module_netaddr.range+ismaclocal) ⇒ `boolean`
+    * [.ismacmcast()](#module_netaddr.range+ismacmcast) ⇒ `boolean`
+    * [.lower(addr)](#module_netaddr.range+lower) ⇒ `boolean`
+    * [.higher(addr)](#module_netaddr.range+higher) ⇒ `boolean`
+    * [.equal(addr)](#module_netaddr.range+equal) ⇒ `boolean`
+    * [.prefix([mask])](#module_netaddr.range+prefix) ⇒ `number`
+    * [.network([mask])](#module_netaddr.range+network) ⇒ [`range`](#module_netaddr.range)
+    * [.mask([mask])](#module_netaddr.range+mask) ⇒ [`range`](#module_netaddr.range)
+    * [.broadcast([mask])](#module_netaddr.range+broadcast) ⇒ [`range`](#module_netaddr.range)
+    * [.scoped()](#module_netaddr.range+scoped) ⇒ [`range`](#module_netaddr.range)
+    * [.unscoped()](#module_netaddr.range+unscoped) ⇒ [`range`](#module_netaddr.range)
+    * [.tomac()](#module_netaddr.range+tomac) ⇒ [`range`](#module_netaddr.range)
+    * [.tolinklocal()](#module_netaddr.range+tolinklocal) ⇒ [`range`](#module_netaddr.range)
+    * [.contains(addr)](#module_netaddr.range+contains) ⇒ `boolean`
+    * [.add(amount, [inplace])](#module_netaddr.range+add) ⇒ [`range`](#module_netaddr.range) \| `boolean` \| `null`
+    * [.sub(amount, [inplace])](#module_netaddr.range+sub) ⇒ [`range`](#module_netaddr.range) \| `boolean` \| `null`
+    * [.minhost()](#module_netaddr.range+minhost) ⇒ [`range`](#module_netaddr.range)
+    * [.maxhost()](#module_netaddr.range+maxhost) ⇒ [`range`](#module_netaddr.range)
+    * [.string()](#module_netaddr.range+string) ⇒ `string`
+    * [.tostring()](#module_netaddr.range+tostring) ⇒ `string`
+    * [.__get__(key)](#module_netaddr.range+__get__) ⇒ `number` \| `string` \| `null`
+    * [.__set__(key, value)](#module_netaddr.range+__set__) ⇒ `null`
+
+<a name="module_netaddr.range+is4"></a>
+
+#### range.is4() ⇒ `boolean`
+Checks whether the CIDR instance is an IPv4 address range.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: `boolean` - `true` if the CIDR is an IPv4 range, else `false`  
+<a name="module_netaddr.range+is4rfc1918"></a>
+
+#### range.is4rfc1918() ⇒ `boolean`
+Checks whether the CIDR instance is within the private RFC1918 address
+space.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: `boolean` - `true` if the entire range of this CIDR lies within
+one of the ranges `10.0.0.0-10.255.255.255`, `172.16.0.0-172.31.0.0` or
+`192.168.0.0-192.168.255.255`, else `false`  
+**Example**  
+```js
+const addr = netaddr.new('192.168.45.2/24');
+addr.is4rfc1918();  // true
+```
+<a name="module_netaddr.range+is4linklocal"></a>
+
+#### range.is4linklocal() ⇒ `boolean`
+Checks whether the CIDR instance is an IPv4 link local (Zeroconf)
+address.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: `boolean` - `true` if the entire range of this CIDR lies within
+the range `169.254.0.0-169.254.255.255`, else `false`  
+**Example**  
+```js
+const addr = netaddr.new('169.254.34.125');
+addr.is4linklocal();  // true
+```
+<a name="module_netaddr.range+is6"></a>
+
+#### range.is6() ⇒ `boolean`
+Checks whether the CIDR instance is an IPv6 address range.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: `boolean` - `true` if the CIDR is an IPv6 range, else `false`  
+<a name="module_netaddr.range+is6linklocal"></a>
+
+#### range.is6linklocal() ⇒ `boolean`
+Checks whether the CIDR instance is an IPv6 link local address.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: `boolean` - `true` if the entire range of this CIDR lies within
+the `fe80::/10` range, else `false`  
+**Example**  
+```js
+const addr = netaddr.new('fe92:53a:3216:af01:221:63ff:fe75:aa17/64');
+addr.is6linklocal();  // true
+```
+<a name="module_netaddr.range+is6mapped4"></a>
+
+#### range.is6mapped4() ⇒ `boolean`
+Checks whether the CIDR instance is an IPv6 mapped IPv4 address.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: `boolean` - `true` if the address is an IPv6 mapped IPv4 address
+in the form `::ffff:1.2.3.4`  
+**Example**  
+```js
+const addr = netaddr.new('::ffff:192.168.1.1');
+addr.is6mapped4();  // true
+```
+<a name="module_netaddr.range+ismac"></a>
+
+#### range.ismac() ⇒ `boolean`
+Checks whether the CIDR instance is an ethernet MAC address range.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: `boolean` - `true` if the CIDR is a MAC address range, else
+`false`  
+<a name="module_netaddr.range+ismaclocal"></a>
+
+#### range.ismaclocal() ⇒ `boolean`
+Checks whether the CIDR instance is a locally administered (LAA) MAC
+address.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: `boolean` - `true` if the MAC address sets the locally
+administered bit  
+**Example**  
+```js
+const mac = netaddr.new('02:C0:FF:EE:00:01');
+mac.ismaclocal();  // true
+```
+<a name="module_netaddr.range+ismacmcast"></a>
+
+#### range.ismacmcast() ⇒ `boolean`
+Checks whether the CIDR instance is a multicast MAC address.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: `boolean` - `true` if the MAC address sets the multicast bit  
+**Example**  
+```js
+const mac = netaddr.new('01:00:5E:7F:00:10');
+mac.ismacmcast();  // true
+```
+<a name="module_netaddr.range+lower"></a>
+
+#### range.lower(addr) ⇒ `boolean`
+Checks whether this CIDR instance is lower than the given argument.
+
+The comparison follows these rules:
+
+- An IPv4 address is always lower than an IPv6 address and IPv6
+  addresses are considered lower than MAC addresses
+- Prefix sizes are ignored
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: `boolean` - `true` if this CIDR is lower than the given
+address, else `false`. Returns `null` if the argument cannot be
+converted to a CIDR instance.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| addr | `string` \| [`range`](#module_netaddr.range) | An `netaddr.range` instance or a string convertible by `new()` to compare against. |
+
+**Example**  
+```js
+const addr = netaddr.new('192.168.1.1');
+addr.lower(addr);                         // false
+addr.lower('10.10.10.10/24');             // false
+addr.lower(netaddr.new('::1'));                // true
+addr.lower(netaddr.new('192.168.200.1'));      // true
+addr.lower(netaddr.new('00:14:22:01:23:45'));  // true
+```
+<a name="module_netaddr.range+higher"></a>
+
+#### range.higher(addr) ⇒ `boolean`
+Checks whether this CIDR instance is higher than the given argument.
+
+The comparison follows these rules:
+
+- An IPv4 address is always lower than an IPv6 address and IPv6
+  addresses are considered lower than MAC addresses
+- Prefix sizes are ignored
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: `boolean` - `true` if this CIDR is higher than the given
+address, else `false`. Returns `null` if the argument cannot be
+converted to a CIDR instance.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| addr | `string` \| [`range`](#module_netaddr.range) | An `netaddr.range` instance or a string convertible by `new()` to compare against. |
+
+**Example**  
+```js
+const addr = netaddr.new('192.168.1.1');
+addr.higher(addr);                        // false
+addr.higher('10.10.10.10/24');            // true
+addr.higher(netaddr.new('::1'));               // false
+addr.higher(netaddr.new('192.168.200.1'));     // false
+addr.higher(netaddr.new('00:14:22:01:23:45')); // false
+```
+<a name="module_netaddr.range+equal"></a>
+
+#### range.equal(addr) ⇒ `boolean`
+Checks whether this CIDR instance is equal to the given argument.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: `boolean` - `true` if this CIDR is equal to the given address,
+else `false`. Returns `null` if the argument cannot be converted to a
+CIDR instance.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| addr | `string` \| [`range`](#module_netaddr.range) | An `netaddr.range` instance or a string convertible by `new()` to compare against. |
+
+**Example**  
+```js
+const addr = netaddr.new('192.168.1.1');
+addr.equal(addr);                 // true
+addr.equal('192.168.1.1');        // true
+addr.equal(netaddr.new('::1'));        // false
+
+const addr6 = netaddr.new('::1');
+addr6.equal('0:0:0:0:0:0:0:1/64');  // true
+
+const mac = netaddr.new('00:14:22:01:23:45');
+mac.equal('0:14:22:1:23:45');  // true
+```
+<a name="module_netaddr.range+prefix"></a>
+
+#### range.prefix([mask]) ⇒ `number`
+Get or set the prefix size of this CIDR instance.
+
+If the optional mask parameter is given, the prefix size of this CIDR is
+altered, else the current prefix size is returned.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: `number` - The bit count of the (new) prefix size  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| [mask] | `number` \| `string` | A number containing the number of bits (`0..32` for IPv4, `0..128` for IPv6 or `0..48` for MAC addresses) or a string containing a valid netmask. |
+
+**Example**  
+```js
+const range = netaddr.new('192.168.1.1/255.255.255.0');
+range.prefix();  // 24
+
+range.prefix(16);
+range.prefix();  // 16
+
+range.prefix('255.255.255.255');
+range.prefix();  // 32
+```
+<a name="module_netaddr.range+network"></a>
+
+#### range.network([mask]) ⇒ [`range`](#module_netaddr.range)
+Derive the network address of this CIDR instance.
+
+Returns a new CIDR instance representing the network address of this
+instance with all host parts masked out. The used prefix size can be
+overridden by the optional mask parameter.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: [`range`](#module_netaddr.range) - A CIDR instance representing the network
+address  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| [mask] | `number` \| `string` | A number containing the number of bits (`0..32` for IPv4, `0..128` for IPv6 or `0..48` for MAC addresses) or a string containing a valid netmask. |
+
+**Example**  
+```js
+const range = netaddr.new('192.168.62.243/255.255.0.0');
+range.network();                // "192.168.0.0"
+range.network(24);              // "192.168.62.0"
+range.network('255.255.255.0'); // "192.168.62.0"
+
+const range6 = netaddr.new('fd9b:62b3:9cc5:0:221:63ff:fe75:aa17/64');
+range6.network();               // "fd9b:62b3:9cc5::"
+```
+<a name="module_netaddr.range+mask"></a>
+
+#### range.mask([mask]) ⇒ [`range`](#module_netaddr.range)
+Derive the netmask of this CIDR instance.
+
+Constructs a CIDR instance representing the netmask of this instance.
+The used prefix size can be overridden by the optional mask parameter.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: [`range`](#module_netaddr.range) - A CIDR instance representing the netmask  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| [mask] | `number` \| `string` | A number containing the number of bits (`0..32` for IPv4, `0..128` for IPv6 or `0..48` for MAC addresses) or a string containing a valid netmask. |
+
+**Example**  
+```js
+const range = netaddr.new('172.19.37.45/16');
+range.mask();            // "255.255.0.0"
+range.mask(24);          // "255.255.255.0"
+range.mask('255.0.0.0'); // "255.0.0.0"
+```
+<a name="module_netaddr.range+broadcast"></a>
+
+#### range.broadcast([mask]) ⇒ [`range`](#module_netaddr.range)
+Derive the broadcast address of this CIDR instance.
+
+Constructs a CIDR instance representing the broadcast address of this
+instance. The used prefix size can be overridden by the optional mask
+parameter.
+
+This function has no effect on IPv6 or MAC address instances, it will
+return `null` in this case.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: [`range`](#module_netaddr.range) - A new CIDR instance representing the
+broadcast address if this instance is an IPv4 range, else `null`  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| [mask] | `number` \| `string` | A number containing the number of bits (`0..32` for IPv4) or a string containing a valid netmask. |
+
+**Example**  
+```js
+const range = netaddr.new('172.19.37.45/16');
+range.broadcast();            // "172.19.255.255"
+range.broadcast(24);          // "172.19.37.255"
+range.broadcast('255.0.0.0'); // "172.255.255.255"
+```
+<a name="module_netaddr.range+scoped"></a>
+
+#### range.scoped() ⇒ [`range`](#module_netaddr.range)
+Derive the scoped address of this CIDR instance.
+
+Constructs a copy of the given IPv6 or MAC address instance carrying
+the associated address scope, if any.
+
+This function has no effect on IPv4 instances, it will return `null`
+in this case. If no scope is associated with the address, `null` is
+returned.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: [`range`](#module_netaddr.range) - A new CIDR instance representing the
+scoped address  
+**Example**  
+```js
+const addr = netaddr.new('fe80::1234');
+addr.scope = 2;
+addr.scoped();  // "fe80::1234%eth0"  (if index 2 is eth0)
+```
+<a name="module_netaddr.range+unscoped"></a>
+
+#### range.unscoped() ⇒ [`range`](#module_netaddr.range)
+Derive the unscoped IPv6 address of this CIDR instance.
+
+Constructs a copy of the given IPv6 CIDR instance and drops the
+associated address scope information.
+
+This function has no effect on IPv4 instances or MAC address instances,
+it will return `null` in this case.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: [`range`](#module_netaddr.range) - A new CIDR instance representing the
+unscoped IPv6 address  
+**Example**  
+```js
+const addr = netaddr.new('fe80::1234%eth0');
+addr.unscoped();  // "fe80::1234"
+```
+<a name="module_netaddr.range+tomac"></a>
+
+#### range.tomac() ⇒ [`range`](#module_netaddr.range)
+Derive the MAC address of this IPv6 link local CIDR instance.
+
+Constructs a CIDR instance representing the MAC address contained in the
+IPv6 link local address of this instance.
+
+This function has no effect on IPv4 instances, MAC address instances or
+IPv6 instances which are not a link local address, it will return `null`
+in this case.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: [`range`](#module_netaddr.range) - A new CIDR instance representing the MAC
+address if this instance is an IPv6 link local address, else `null`  
+**Example**  
+```js
+const addr = netaddr.new('fe80::6666:b3ff:fe47:e1b9');
+addr.tomac();  // "64:66:B3:47:E1:B9"
+```
+<a name="module_netaddr.range+tolinklocal"></a>
+
+#### range.tolinklocal() ⇒ [`range`](#module_netaddr.range)
+Derive the IPv6 link local address from this MAC address CIDR instance.
+
+Constructs a CIDR instance representing the IPv6 link local address of
+the MAC address represented by this instance.
+
+This function has no effect on IPv4 instances or IPv6 instances, it will
+return `null` in this case.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: [`range`](#module_netaddr.range) - A new CIDR instance representing the IPv6
+link local address  
+**Example**  
+```js
+const mac = netaddr.new('64:66:B3:47:E1:B9');
+mac.tolinklocal();  // "fe80::6666:b3ff:fe47:e1b9"
+```
+<a name="module_netaddr.range+contains"></a>
+
+#### range.contains(addr) ⇒ `boolean`
+Test whether this CIDR contains the given range.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: `boolean` - `true` if this instance fully contains the given
+address, else `false`. Returns `null` if the argument cannot be
+converted to a CIDR instance.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| addr | `string` \| [`range`](#module_netaddr.range) | An `netaddr.range` instance or a string convertible by `new()` to test. |
+
+**Example**  
+```js
+const range = netaddr.new('10.24.0.0/255.255.0.0');
+range.contains('10.24.5.1');  // true
+range.contains('::1');        // false
+range.contains('10.0.0.0/8'); // false
+
+const range6 = netaddr.new('fe80::/10');
+range6.contains('fe80::221:63f:fe75:aa17/64');         // true
+range6.contains('fd9b:6b3:c5:0:221:63f:fe75:aa17/64'); // false
+
+const intel_macs = netaddr.MAC('C0:B6:F9:00:00:00/24');
+intel_macs.contains('C0:B6:F9:A3:C:11');  // true
+intel_macs.contains('64:66:B3:47:E1:B9'); // false
+```
+<a name="module_netaddr.range+add"></a>
+
+#### range.add(amount, [inplace]) ⇒ [`range`](#module_netaddr.range) \| `boolean` \| `null`
+Add the given amount to this CIDR instance. If the result would overflow
+the maximum address space, the result is set to the highest possible
+address.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: [`range`](#module_netaddr.range) \| `boolean` \| `null` - When adding inplace: `true` if the addition succeeded or `false` when
+the addition overflowed. When deriving a new CIDR: a new instance
+representing the value of this instance plus the added amount or the
+highest possible address if the addition overflowed the available
+address space. Returns `null` if the amount argument is not
+convertible.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| amount | `number` \| `string` \| [`range`](#module_netaddr.range) | A numeric value, an `netaddr.range` instance or a string convertible by `new()`. |
+| [inplace] | `boolean` | If `true`, modify this instance instead of returning a new derived CIDR instance. |
+
+**Example**  
+```js
+const addr = netaddr.new('192.168.1.1/24');
+addr.add(250);          // "192.168.1.251/24"
+addr.add('0.0.99.0');   // "192.168.100.1/24"
+
+addr.add(256, true);    // true
+addr;                   // "192.168.2.1/24"
+
+addr.add('255.0.0.0', true);  // false (overflow)
+addr;                         // "255.255.255.255/24"
+
+const addr6 = netaddr.new('fe80::221:63f:fe75:aa17/64');
+addr6.add(256);          // "fe80::221:63f:fe75:ab17/64"
+
+const mac = netaddr.new('00:14:22:01:23:45');
+mac.add(256);            // "00:14:22:01:24:45"
+```
+<a name="module_netaddr.range+sub"></a>
+
+#### range.sub(amount, [inplace]) ⇒ [`range`](#module_netaddr.range) \| `boolean` \| `null`
+Subtract the given amount from this CIDR instance. If the result would
+underflow the lowest possible address, the result is set to the lowest
+possible address.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: [`range`](#module_netaddr.range) \| `boolean` \| `null` - When subtracting inplace: `true` if the subtraction succeeded or
+`false` when the subtraction underflowed. When deriving a new CIDR: a
+new instance representing the value of this instance minus the
+subtracted amount or the lowest address if the subtraction underflowed.
+Returns `null` if the amount argument is not convertible.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| amount | `number` \| `string` \| [`range`](#module_netaddr.range) | A numeric value, an `netaddr.range` instance or a string convertible by `new()`. |
+| [inplace] | `boolean` | If `true`, modify this instance instead of returning a new derived CIDR instance. |
+
+**Example**  
+```js
+const addr = netaddr.new('192.168.1.1/24');
+addr.sub(256);         // "192.168.0.1/24"
+addr.sub('0.168.0.0'); // "192.0.1.1/24"
+
+addr.sub(256, true);   // true
+addr;                  // "192.168.0.1/24"
+
+addr.sub('255.0.0.0', true);  // false (underflow)
+addr;                         // "0.0.0.0/24"
+
+const addr6 = netaddr.new('fe80::221:63f:fe75:aa17/64');
+addr6.sub(256);         // "fe80::221:63f:fe75:aa17/64"
+
+const mac = netaddr.new('00:14:22:01:23:45');
+mac.sub(256);           // "00:14:22:01:22:45"
+```
+<a name="module_netaddr.range+minhost"></a>
+
+#### range.minhost() ⇒ [`range`](#module_netaddr.range)
+Derive the lowest usable host address of this CIDR instance.
+
+For IPv4 ranges this is the network address plus one, except for
+point-to-point `/31` ranges where the network address itself is the
+first usable host; for IPv6 ranges the lowest address in the range
+(the "network" address); for host addresses and MAC addresses the
+address itself.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: [`range`](#module_netaddr.range) - A new CIDR instance representing the lowest
+usable host address of this instance  
+**Example**  
+```js
+const range = netaddr.new('172.19.37.45/16');
+range.minhost();  // "172.19.0.1"
+```
+<a name="module_netaddr.range+maxhost"></a>
+
+#### range.maxhost() ⇒ [`range`](#module_netaddr.range)
+Derive the highest usable host address of this CIDR instance.
+
+For IPv4 ranges this is the broadcast address minus one, except for
+point-to-point `/31` ranges where the broadcast address itself is the
+last usable host; for IPv6 ranges the highest address in the range
+(the "broadcast" address); for host addresses and MAC addresses the
+address itself.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: [`range`](#module_netaddr.range) - A new CIDR instance representing the highest
+usable host address of this instance  
+**Example**  
+```js
+const range = netaddr.new('172.19.37.45/16');
+range.maxhost();  // "172.19.255.254"
+```
+<a name="module_netaddr.range+string"></a>
+
+#### range.string() ⇒ `string`
+Get the string representation of this CIDR instance.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: `string` - A string representation of this CIDR  
+**Example**  
+```js
+const addr = netaddr.new('172.19.37.45/16');
+addr.string();  // "172.19.37.45/16"
+```
+<a name="module_netaddr.range+tostring"></a>
+
+#### range.tostring() ⇒ `string`
+Get the string representation of this CIDR instance.
+
+This method is invoked by `print()` and string interpolation to render
+the instance, see [string()](#module_netaddr.range+string).
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: `string` - A string representation of this CIDR  
+**Example**  
+```js
+const addr = netaddr.new('172.19.37.45/16');
+
+print(addr);   // "172.19.37.45/16"
+`${addr}`;     // "172.19.37.45/16"
+```
+<a name="module_netaddr.range+__get__"></a>
+
+#### range.\_\_get\_\_(key) ⇒ `number` \| `string` \| `null`
+Property access for `netaddr.range` instances.
+
+Invoked by the interpreter for property reads which do not match a
+method of this type, e.g. `addr[0]`, `addr.bits` or `addr.netmask`.
+
+The following keys are supported:
+
+| Key | Description |
+| --- | --- |
+| `0 .. n-1` | The individual address bytes, negative indices count from the end |
+| `bits` | The prefix size in bits |
+| `family` | The address family (`AF_INET`, `AF_INET6` or `AF_PACKET`) |
+| `scope` | The address scope (numeric interface index) for IPv6 and MAC instances |
+| `scopeid` | The address scope as an interface name (or `null` if not set) |
+| `netmask` | The netmask as a string, e.g. `"255.255.255.0"` |
+| `host` | The host address as a new range (full-width prefix) |
+| `mapped4` | The mapped IPv4 address as a new range (or `null` if not a mapped IPv4) |
+| `unscopename` | The interface name of the address scope (or an empty string) |
+| `size` | The number of addresses in this range (or `null` if too large) |
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| key | `number` \| `string` | The property key to read. |
+
+**Example**  
+```js
+const addr = netaddr.new('192.168.1.1/24');
+
+addr[0];       // 192
+addr[-1];      // 1
+addr.bits;     // 24
+addr.family;   // 2
+addr.netmask;  // "255.255.255.0"
+addr.host;     // netaddr.range "192.168.1.1" (full-width prefix)
+addr.size;     // 256
+```
+<a name="module_netaddr.range+__set__"></a>
+
+#### range.\_\_set\_\_(key, value) ⇒ `null`
+Property assignment for `netaddr.range` instances.
+
+Invoked by the interpreter for property writes, e.g. `addr[0] = 10` or
+`addr.bits = 16`.
+
+The following keys are supported:
+
+- Numeric keys write the individual address bytes (value range `0..255`,
+  negative indices count from the end of the address).
+- The `bits` key sets the prefix size in bits (`0..32` for IPv4,
+  `0..128` for IPv6, `0..48` for MAC addresses).
+- The `scope` key sets the address scope (numeric interface index)
+  for IPv6 and MAC address instances.
+- The `scopeid` key sets the address scope to the given interface
+  name or numeric index for IPv6 and MAC address instances.
+- The `host`, `mapped4`, `unscopename` and `size` keys are read-only
+  computed properties; writes to them are silently ignored.
+
+Writes to other keys or with invalid values are silently ignored.
+
+**Kind**: instance method of [`range`](#module_netaddr.range)  
+**Returns**: `null` - Always returns `null`, the return value is discarded by
+the interpreter.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| key | `number` \| `string` | The property key to write. |
+| value | `number` | The value to assign. |
+
+**Example**  
+```js
+const addr = netaddr.new('192.168.1.1/24');
+
+addr[3] = 10;     // "192.168.1.10/24"
+addr[-1] = 10;    // "192.168.1.10/24"
+addr.bits = 16;   // "192.168.1.10/16"
+```
+
+---
+
 # ucode module: `nl80211`
 
 ---
@@ -5146,11 +6098,12 @@ the `ucode` interpreter with the `-lrtnl` switch.
 * [rtnl](#module_rtnl)
     * _instance_
         * [.error()](#module_rtnl+error) ⇒ `string`
-        * [.request(cmd, flags, payload)](#module_rtnl+request) ⇒ `\*`
+        * [.request(cmd, flags, payload)](#module_rtnl+request) ⇒ `Object` \| `Array.<Object>` \| `boolean`
         * [.listener(callback, [commands], [groups])](#module_rtnl+listener) ⇒ [`listener`](#module_rtnl.listener)
     * _static_
         * [.listener](#module_rtnl.listener)
             * [.set_commands(commands)](#module_rtnl.listener+set_commands) ⇒ `boolean`
+            * [.set_overrun_handler(handler)](#module_rtnl.listener+set_overrun_handler) ⇒ `boolean`
             * [.close()](#module_rtnl.listener+close) ⇒ `boolean`
     * _inner_
         * [~Netlink message flags](#module_rtnl..Netlink message flags)
@@ -5216,13 +6169,19 @@ print(error(), "\n");
 ```
 <a name="module_rtnl+request"></a>
 
-### rtnl.request(cmd, flags, payload) ⇒ `\*`
+### rtnl.request(cmd, flags, payload) ⇒ `Object` \| `Array.<Object>` \| `boolean`
 Send a netlink request.
 
 Sends a netlink request with the specified command, flags, and payload.
 
 **Kind**: instance method of [`rtnl`](#module_rtnl)  
-**Returns**: `\*` - - The response data or null on error  
+**Returns**: `Object` \| `Array.<Object>` \| `boolean` - - The response data, true for a
+                                        successful acknowledgement without
+                                        data, false when the kernel refuses
+                                        the request or the reply cannot be
+                                        received, or null for a dump
+                                        without entries and when the
+                                        request cannot be sent  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -5267,6 +6226,7 @@ let routeListener = listener((msg) => {
 
 * [.listener](#module_rtnl.listener)
     * [.set_commands(commands)](#module_rtnl.listener+set_commands) ⇒ `boolean`
+    * [.set_overrun_handler(handler)](#module_rtnl.listener+set_overrun_handler) ⇒ `boolean`
     * [.close()](#module_rtnl.listener+close) ⇒ `boolean`
 
 <a name="module_rtnl.listener+set_commands"></a>
@@ -5287,6 +6247,47 @@ Updates the set of netlink commands that the listener will receive.
 ```js
 // Update listener to only receive route messages
 listener.set_commands([RTM_NEWROUTE, RTM_DELROUTE]);
+```
+<a name="module_rtnl.listener+set_overrun_handler"></a>
+
+#### listener.set\_overrun\_handler(handler) ⇒ `boolean`
+Set the overrun handler of a netlink listener.
+
+The kernel drops event messages when the receive buffer of the event
+socket is full. The module then enlarges the buffer and calls the
+overrun handler of each listener without arguments.
+
+Events of every joined group can be lost, including deletions. The
+handler must dump each table that the script keeps state for. It must
+treat every entry of the dump as new or changed, and every cached entry
+that is missing from the dump as deleted.
+
+**Kind**: instance method of [`listener`](#module_rtnl.listener)  
+**Returns**: `boolean` - - true if successful, null if the listener is closed  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| handler | `function` | The function to call after an overrun, or `null` to remove it |
+
+**Example**  
+```js
+// Rebuild the link cache after lost events
+listener.set_overrun_handler(() => {
+    let dump = request(RTM_GETLINK, NLM_F_DUMP, {});
+    let seen = {};
+
+    if (dump === false)
+        return;
+
+    for (let link in dump ?? []) {
+        seen[link.ifname] = true;
+        links[link.ifname] = link;
+    }
+
+    for (let name in keys(links))
+        if (!seen[name])
+            delete links[name];
+});
 ```
 <a name="module_rtnl.listener+close"></a>
 
@@ -6019,6 +7020,734 @@ Values of the `state` attribute of `can` type links.
 | BRIDGE_VLAN_INFO_RANGE_BEGIN | `number` | Range begin |
 | BRIDGE_VLAN_INFO_RANGE_END | `number` | Range end |
 | BRIDGE_VLAN_INFO_BRENTRY | `number` | Bridge entry |
+
+---
+
+# ucode module: `serial`
+
+---
+
+<a name="module_serial"></a>
+
+## serial
+# Serial Port Access
+
+The `serial` module provides raw access to the termios terminal API and
+the serial port modem control lines.
+
+Functions can be individually imported and directly accessed using the
+[named import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import#named_import)
+syntax:
+
+  ```
+  import { attr, B115200 } from 'serial';
+
+  let fd = io.open('/dev/ttyS0', io.O_RDWR);
+  print(attr(fd));
+  ```
+
+Alternatively, the module namespace can be imported
+using a wildcard import statement:
+
+  ```
+  import * as serial from 'serial';
+
+  let fd = io.open('/dev/ttyS0', io.O_RDWR);
+  print(serial.attr(fd));
+  ```
+
+Additionally, the serial module namespace may also be imported by invoking
+the `ucode` interpreter with the `-lserial` switch.
+
+* [serial](#module_serial)
+    * _instance_
+        * [.error()](#module_serial+error) ⇒ `string`
+        * [.isatty(fd)](#module_serial+isatty) ⇒ `boolean`
+        * [.attr(fd)](#module_serial+attr) ⇒ `object`
+        * [.setattr(fd, attrs, [when])](#module_serial+setattr) ⇒ `boolean`
+        * [.setspeed(fd, speed, [when])](#module_serial+setspeed) ⇒ `boolean`
+        * [.setraw(fd, [when])](#module_serial+setraw) ⇒ `boolean`
+        * [.setblocking(fd, vmin, vtime, [when])](#module_serial+setblocking) ⇒ `boolean`
+        * [.mget(fd)](#module_serial+mget) ⇒ `number`
+        * [.mset(fd, bits)](#module_serial+mset) ⇒ `boolean`
+        * [.mbis(fd, bits)](#module_serial+mbis) ⇒ `boolean`
+        * [.mbic(fd, bits)](#module_serial+mbic) ⇒ `boolean`
+        * [.dtr(fd, on)](#module_serial+dtr) ⇒ `boolean`
+        * [.rts(fd, on)](#module_serial+rts) ⇒ `boolean`
+        * [.sendbreak(fd, [duration])](#module_serial+sendbreak) ⇒ `boolean`
+        * [.drain(fd)](#module_serial+drain) ⇒ `boolean`
+        * [.flush(fd, [queue])](#module_serial+flush) ⇒ `boolean`
+        * [.input_waiting(fd)](#module_serial+input_waiting) ⇒ `number`
+        * [.output_waiting(fd)](#module_serial+output_waiting) ⇒ `number`
+        * [.getinfo(fd)](#module_serial+getinfo) ⇒ `object`
+        * [.setinfo(fd, opts)](#module_serial+setinfo) ⇒ `boolean`
+        * [.lowlatency(fd, on)](#module_serial+lowlatency) ⇒ `boolean`
+    * _inner_
+        * [~Apply Modes](#module_serial..Apply Modes)
+        * [~Flush Queues](#module_serial..Flush Queues)
+        * [~Control Flags](#module_serial..Control Flags)
+        * [~Input Flags](#module_serial..Input Flags)
+        * [~Output Flags](#module_serial..Output Flags)
+        * [~Local Flags](#module_serial..Local Flags)
+        * [~Control Character Indices](#module_serial..Control Character Indices)
+        * [~Baud Rates](#module_serial..Baud Rates)
+        * [~Modem Control Line Bits](#module_serial..Modem Control Line Bits)
+        * [~Serial Port Flags](#module_serial..Serial Port Flags)
+        * [~Serial Port Types](#module_serial..Serial Port Types)
+
+<a name="module_serial+error"></a>
+
+### serial.error() ⇒ `string`
+Query error information.
+
+Returns a string containing a description of the last occurred error or
+`null` if there is no error information.
+
+**Kind**: instance method of [`serial`](#module_serial)  
+<a name="module_serial+isatty"></a>
+
+### serial.isatty(fd) ⇒ `boolean`
+Check whether the file descriptor refers to a terminal.
+
+**Kind**: instance method of [`serial`](#module_serial)  
+**Returns**: `boolean` - Returns `true` if the file descriptor refers to a terminal device,
+`false` otherwise, or `null` if an error occurred.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| fd | `number` \| `object` | The file descriptor, or an object with a `fileno()` method. |
+
+<a name="module_serial+attr"></a>
+
+### serial.attr(fd) ⇒ `object`
+Get terminal attributes.
+
+Retrieves the current termios attributes for the file descriptor.
+
+Returns an object containing the `iflag`, `oflag`, `cflag` and `lflag`
+flag values, the `ispeed` and `ospeed` baud rates, and a `cc` array of
+control character settings.
+
+Returns `null` if an error occurred or if the descriptor is not a terminal.
+
+**Kind**: instance method of [`serial`](#module_serial)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| fd | `number` \| `object` | The file descriptor, or an object with a `fileno()` method. |
+
+<a name="module_serial+setattr"></a>
+
+### serial.setattr(fd, attrs, [when]) ⇒ `boolean`
+Set terminal attributes.
+
+Updates the termios attributes for the file descriptor. The given object
+may contain any of the following properties:
+
+ - `iflag`: input flags
+ - `oflag`: output flags
+ - `cflag`: control flags
+ - `lflag`: local flags
+ - `ispeed`: input baud rate
+ - `ospeed`: output baud rate
+ - `cc`: array of control character settings
+
+Only the provided properties are modified, all other attributes are left
+unchanged.
+
+Returns `true` on success, or `null` if an error occurred.
+
+**Kind**: instance method of [`serial`](#module_serial)  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| fd | `number` \| `object` |  | The file descriptor, or an object with a `fileno()` method. |
+| attrs | `object` |  | The terminal attributes to set. |
+| [when] | `number` | `0` | When to apply the changes (`TCSANOW`, `TCSADRAIN` or `TCSAFLUSH`). |
+
+<a name="module_serial+setspeed"></a>
+
+### serial.setspeed(fd, speed, [when]) ⇒ `boolean`
+Set the terminal baud rate.
+
+Sets both the input and output baud rate of the file descriptor to the
+given speed.
+
+Returns `true` on success, or `null` if an error occurred.
+
+**Kind**: instance method of [`serial`](#module_serial)  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| fd | `number` \| `object` |  | The file descriptor, or an object with a `fileno()` method. |
+| speed | `number` |  | The baud rate to set, e.g. `B115200`. |
+| [when] | `number` | `0` | When to apply the changes (`TCSANOW`, `TCSADRAIN` or `TCSAFLUSH`). |
+
+<a name="module_serial+setraw"></a>
+
+### serial.setraw(fd, [when]) ⇒ `boolean`
+Put the terminal into raw mode.
+
+Disables input and output processing, canonical mode, signal generation
+and echo, following the behaviour of `cfmakeraw()`.
+
+Returns `true` on success, or `null` if an error occurred.
+
+**Kind**: instance method of [`serial`](#module_serial)  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| fd | `number` \| `object` |  | The file descriptor, or an object with a `fileno()` method. |
+| [when] | `number` | `0` | When to apply the changes (`TCSANOW`, `TCSADRAIN` or `TCSAFLUSH`). |
+
+<a name="module_serial+setblocking"></a>
+
+### serial.setblocking(fd, vmin, vtime, [when]) ⇒ `boolean`
+Configure the terminal read blocking behaviour.
+
+Sets the `VMIN` and `VTIME` control character settings which determine
+how reads from the terminal block:
+
+ - `vmin = 0`, `vtime = 0`: non-blocking reads
+ - `vmin = 0`, `vtime > 0`: reads time out after `vtime` tenths of a second
+ - `vmin > 0`, `vtime = 0`: reads block until at least `vmin` bytes arrive
+ - `vmin > 0`, `vtime > 0`: reads block until `vmin` bytes arrive or the
+   inter-byte `vtime` timeout expires
+
+Returns `true` on success, or `null` if an error occurred.
+
+**Kind**: instance method of [`serial`](#module_serial)  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| fd | `number` \| `object` |  | The file descriptor, or an object with a `fileno()` method. |
+| vmin | `number` |  | Minimum number of bytes to read before a read operation returns. |
+| vtime | `number` |  | Read timeout in tenths of a second. |
+| [when] | `number` | `0` | When to apply the changes (`TCSANOW`, `TCSADRAIN` or `TCSAFLUSH`). |
+
+<a name="module_serial+mget"></a>
+
+### serial.mget(fd) ⇒ `number`
+Get the serial port modem control line status.
+
+Returns a bitmask of the current modem control line states, using the
+`TIOCM_*` constants to test individual lines.
+
+Returns `null` if an error occurred.
+
+**Kind**: instance method of [`serial`](#module_serial)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| fd | `number` \| `object` | The file descriptor, or an object with a `fileno()` method. |
+
+<a name="module_serial+mset"></a>
+
+### serial.mset(fd, bits) ⇒ `boolean`
+Set the serial port modem control line states.
+
+Replaces the full set of modem control line states with the given bitmask.
+
+Returns `true` on success, or `null` if an error occurred.
+
+**Kind**: instance method of [`serial`](#module_serial)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| fd | `number` \| `object` | The file descriptor, or an object with a `fileno()` method. |
+| bits | `number` | The modem control line states to set, as a bitmask of `TIOCM_*` constants. |
+
+<a name="module_serial+mbis"></a>
+
+### serial.mbis(fd, bits) ⇒ `boolean`
+Set individual serial port modem control lines.
+
+Sets the modem control lines selected by the given bitmask, leaving all
+other lines unchanged.
+
+Returns `true` on success, or `null` if an error occurred.
+
+**Kind**: instance method of [`serial`](#module_serial)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| fd | `number` \| `object` | The file descriptor, or an object with a `fileno()` method. |
+| bits | `number` | The modem control lines to set, as a bitmask of `TIOCM_*` constants. |
+
+<a name="module_serial+mbic"></a>
+
+### serial.mbic(fd, bits) ⇒ `boolean`
+Clear individual serial port modem control lines.
+
+Clears the modem control lines selected by the given bitmask, leaving all
+other lines unchanged.
+
+Returns `true` on success, or `null` if an error occurred.
+
+**Kind**: instance method of [`serial`](#module_serial)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| fd | `number` \| `object` | The file descriptor, or an object with a `fileno()` method. |
+| bits | `number` | The modem control lines to clear, as a bitmask of `TIOCM_*` constants. |
+
+<a name="module_serial+dtr"></a>
+
+### serial.dtr(fd, on) ⇒ `boolean`
+Assert or deassert the DTR (Data Terminal Ready) modem control line.
+
+Returns `true` on success, or `null` if an error occurred.
+
+**Kind**: instance method of [`serial`](#module_serial)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| fd | `number` \| `object` | The file descriptor, or an object with a `fileno()` method. |
+| on | `boolean` | Whether to assert (`true`) or deassert (`false`) the line. |
+
+<a name="module_serial+rts"></a>
+
+### serial.rts(fd, on) ⇒ `boolean`
+Assert or deassert the RTS (Request To Send) modem control line.
+
+Returns `true` on success, or `null` if an error occurred.
+
+**Kind**: instance method of [`serial`](#module_serial)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| fd | `number` \| `object` | The file descriptor, or an object with a `fileno()` method. |
+| on | `boolean` | Whether to assert (`true`) or deassert (`false`) the line. |
+
+<a name="module_serial+sendbreak"></a>
+
+### serial.sendbreak(fd, [duration]) ⇒ `boolean`
+Send a break signal on the serial line.
+
+If the terminal is in canonical mode, the break is sent after the current
+input line has been processed, otherwise it is sent immediately.
+
+Returns `true` on success, or `null` if an error occurred.
+
+**Kind**: instance method of [`serial`](#module_serial)  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| fd | `number` \| `object` |  | The file descriptor, or an object with a `fileno()` method. |
+| [duration] | `number` | `0` | The break duration in seconds, or `0` to send a standard length break. |
+
+<a name="module_serial+drain"></a>
+
+### serial.drain(fd) ⇒ `boolean`
+Wait for pending output to be written.
+
+Blocks until all output written to the file descriptor has been
+transmitted.
+
+Returns `true` on success, or `null` if an error occurred.
+
+**Kind**: instance method of [`serial`](#module_serial)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| fd | `number` \| `object` | The file descriptor, or an object with a `fileno()` method. |
+
+<a name="module_serial+flush"></a>
+
+### serial.flush(fd, [queue]) ⇒ `boolean`
+Flush the terminal input and/or output queues.
+
+Returns `true` on success, or `null` if an error occurred.
+
+**Kind**: instance method of [`serial`](#module_serial)  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| fd | `number` \| `object` |  | The file descriptor, or an object with a `fileno()` method. |
+| [queue] | `number` | `TCIOFLUSH` | The queue(s) to flush: `TCIFLUSH` for input, `TCOFLUSH` for output, or `TCIOFLUSH` for both. |
+
+<a name="module_serial+input_waiting"></a>
+
+### serial.input\_waiting(fd) ⇒ `number`
+Get the number of bytes waiting in the input queue.
+
+Returns the number of bytes available for reading without blocking, or
+`null` if an error occurred.
+
+**Kind**: instance method of [`serial`](#module_serial)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| fd | `number` \| `object` | The file descriptor, or an object with a `fileno()` method. |
+
+<a name="module_serial+output_waiting"></a>
+
+### serial.output\_waiting(fd) ⇒ `number`
+Get the number of bytes waiting in the output queue.
+
+Returns the number of bytes pending transmission, or `null` if an error
+occurred.
+
+**Kind**: instance method of [`serial`](#module_serial)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| fd | `number` \| `object` | The file descriptor, or an object with a `fileno()` method. |
+
+<a name="module_serial+getinfo"></a>
+
+### serial.getinfo(fd) ⇒ `object`
+Get the serial port configuration.
+
+Retrieves the serial port specific configuration (setserial style) for
+the file descriptor.
+
+Returns an object containing the `type`, `line`, `port`, `irq`, `flags`,
+`xmit_fifo_size`, `custom_divisor`, `baud_base`, `close_delay`,
+`closing_wait`, `hub6`, `io_type`, `port_high` and `iomem_reg_shift`
+properties, or `null` if an error occurred.
+
+**Kind**: instance method of [`serial`](#module_serial)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| fd | `number` \| `object` | The file descriptor, or an object with a `fileno()` method. |
+
+<a name="module_serial+setinfo"></a>
+
+### serial.setinfo(fd, opts) ⇒ `boolean`
+Set the serial port configuration.
+
+Updates the serial port specific configuration (setserial style) for the
+file descriptor. The given object may contain any of the following
+properties:
+
+ - `type`: port type
+ - `port`: I/O port address
+ - `irq`: interrupt line
+ - `flags`: port flags
+ - `xmit_fifo_size`: transmit FIFO size
+ - `custom_divisor`: custom baud rate divisor
+ - `baud_base`: base clock frequency
+ - `close_delay`: delay before closing the port
+ - `closing_wait`: wait time when closing the port
+ - `hub6`: HUB6 port selection
+ - `port_high`: high I/O port address
+ - `iomem_reg_shift`: I/O memory register shift
+
+Only the provided properties are modified, all other settings are left
+unchanged.
+
+Returns `true` on success, or `null` if an error occurred.
+
+**Kind**: instance method of [`serial`](#module_serial)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| fd | `number` \| `object` | The file descriptor, or an object with a `fileno()` method. |
+| opts | `object` | The serial port configuration options to set. |
+
+<a name="module_serial+lowlatency"></a>
+
+### serial.lowlatency(fd, on) ⇒ `boolean`
+Enable or disable the low latency mode.
+
+Toggles the `ASYNC_LOW_LATENCY` flag in the serial port configuration,
+which reduces the latency of the serial port at the cost of increased
+CPU usage.
+
+Returns `true` on success, or `null` if an error occurred.
+
+**Kind**: instance method of [`serial`](#module_serial)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| fd | `number` \| `object` | The file descriptor, or an object with a `fileno()` method. |
+| on | `boolean` | Whether to enable (`true`) or disable (`false`) the low latency mode. |
+
+<a name="module_serial..Apply Modes"></a>
+
+### serial~Apply Modes
+The `TCS*` constants are used as the optional *when* argument of
+[setattr()](#module_serial+setattr),
+[setspeed()](#module_serial+setspeed),
+[setraw()](#module_serial+setraw) and
+[setblocking()](#module_serial+setblocking) to control when the
+attribute changes take effect.
+
+**Kind**: inner typedef of [`serial`](#module_serial)  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| TCSANOW | `number` | Apply the changes immediately. |
+| TCSADRAIN | `number` | Apply the changes after all pending output has been transmitted (default). |
+| TCSAFLUSH | `number` | Apply the changes after all pending output has been transmitted, discarding any unread input. |
+
+<a name="module_serial..Flush Queues"></a>
+
+### serial~Flush Queues
+The `TC*FLUSH` constants are used as the optional *queue* argument of
+[flush()](#module_serial+flush) to select the queue(s) to flush.
+
+**Kind**: inner typedef of [`serial`](#module_serial)  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| TCIFLUSH | `number` | Flush data received but not read. |
+| TCOFLUSH | `number` | Flush data written but not yet transmitted. |
+| TCIOFLUSH | `number` | Flush both received and written data (default). |
+
+<a name="module_serial..Control Flags"></a>
+
+### serial~Control Flags
+The `cflag` constants select the control mode of the port and are used
+with the `cflag` property of [setattr()](#module_serial+setattr).
+
+**Kind**: inner typedef of [`serial`](#module_serial)  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| CSIZE | `number` | Mask for the character size bits. |
+| CS5 | `number` | Use 5 data bits per character. |
+| CS6 | `number` | Use 6 data bits per character. |
+| CS7 | `number` | Use 7 data bits per character. |
+| CS8 | `number` | Use 8 data bits per character. |
+| CSTOPB | `number` | Use two stop bits (one if clear). |
+| CREAD | `number` | Enable the receiver. |
+| PARENB | `number` | Enable parity generation and detection. |
+| PARODD | `number` | Use odd parity (even if clear). |
+| HUPCL | `number` | Hang up (drop the carrier) when the last file descriptor is closed. |
+| CLOCAL | `number` | Ignore the modem status lines. |
+| CRTSCTS | `number` | Enable in-band (hardware) flow control. |
+| CMSPAR | `number` | Use "stick" (space/mark) parity. |
+| CBAUD | `number` | Mask for the baud rate bits. |
+| CBAUDEX | `number` | Extended baud rate bits. |
+
+<a name="module_serial..Input Flags"></a>
+
+### serial~Input Flags
+The `iflag` constants control input processing and are used with the
+`iflag` property of [setattr()](#module_serial+setattr).
+
+**Kind**: inner typedef of [`serial`](#module_serial)  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| IGNBRK | `number` | Ignore the break condition. |
+| BRKINT | `number` | If IGNBRK is not set, a break causes an interrupt signal. |
+| IGNPAR | `number` | Ignore characters with parity errors. |
+| PARMRK | `number` | Mark parity errors with a three-byte sequence. |
+| INPCK | `number` | Enable input parity checking. |
+| ISTRIP | `number` | Strip the eighth bit of input characters. |
+| INLCR | `number` | Map NL to CR on input. |
+| IGNCR | `number` | Ignore CR on input. |
+| ICRNL | `number` | Map CR to NL on input. |
+| IUCLC | `number` | Map uppercase to lowercase on input. |
+| IXON | `number` | Enable XON/XOFF flow control output. |
+| IXANY | `number` | Allow any character to restart output. |
+| IXOFF | `number` | Enable XON/XOFF flow control input. |
+| IMAXBEL | `number` | Ring the bell when the input queue is full. |
+| IUTF8 | `number` | Input characters are UTF-8 encoded. |
+
+<a name="module_serial..Output Flags"></a>
+
+### serial~Output Flags
+The `oflag` constants control output processing and are used with the
+`oflag` property of [setattr()](#module_serial+setattr).
+
+**Kind**: inner typedef of [`serial`](#module_serial)  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| OPOST | `number` | Enable implementation-defined output processing. |
+| OLCUC | `number` | Map lowercase to uppercase on output. |
+| ONLCR | `number` | Map NL to CR-NL on output. |
+| OCRNL | `number` | Map CR to NL on output. |
+| ONOCR | `number` | Translate CR to NUL in the first column. |
+| ONLRET | `number` | Do not transmit CR. |
+| OFILL | `number` | Use fill characters for timing. |
+| OFDEL | `number` | Use DEL characters for fill (NUL if clear). |
+
+<a name="module_serial..Local Flags"></a>
+
+### serial~Local Flags
+The `lflag` constants control local (non-modem) behaviour and are used
+with the `lflag` property of [setattr()](#module_serial+setattr).
+
+**Kind**: inner typedef of [`serial`](#module_serial)  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| ISIG | `number` | Enable signal generation (INTR, QUIT, SUSP). |
+| ICANON | `number` | Enable canonical mode (line-buffered input). |
+| ECHO | `number` | Enable echoing of input characters. |
+| ECHOE | `number` | Erase the last character on ERASE. |
+| ECHOK | `number` | Ring the bell on the kill character. |
+| ECHONL | `number` | Echo NL even if ECHO is not set. |
+| ECHOCTL | `number` | Echo control characters in hat notation. |
+| ECHOKE | `number` | Erase a killed line. |
+| NOFLSH | `number` | Disable flushing on signal. |
+| TOSTOP | `number` | Generate SIGTTOU for background writes. |
+| IEXTEN | `number` | Enable implementation-defined input extensions. |
+
+<a name="module_serial..Control Character Indices"></a>
+
+### serial~Control Character Indices
+The `V*` constants are indices into the `cc` array returned by
+[attr()](#module_serial+attr) and accepted by
+[setattr()](#module_serial+setattr). `NCCS` is the number of
+control characters in the array.
+
+**Kind**: inner typedef of [`serial`](#module_serial)  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| VINTR | `number` | Interrupt character (sends SIGINT). |
+| VQUIT | `number` | Quit character (sends SIGQUIT). |
+| VERASE | `number` | Erase character (erases the last character). |
+| VKILL | `number` | Kill character (erases the current line). |
+| VEOF | `number` | End-of-file character. |
+| VTIME | `number` | Read timeout in tenths of a second. |
+| VMIN | `number` | Minimum number of bytes for a read. |
+| VSWTC | `number` | Switch character (XON/XOFF switching). |
+| VSTART | `number` | Restart character (XON). |
+| VSTOP | `number` | Stop character (XOFF). |
+| VSUSP | `number` | Suspend character (sends SIGTSTP). |
+| VEOL | `number` | End-of-line character (first). |
+| VREPRINT | `number` | Reprint character (reprints the line). |
+| VDISCARD | `number` | Discard mode toggle character. |
+| VWERASE | `number` | Word-erase character. |
+| VLNEXT | `number` | Literal next character (disables special characters). |
+| VEOL2 | `number` | End-of-line character (second). |
+| NCCS | `number` | Number of control characters. |
+
+<a name="module_serial..Baud Rates"></a>
+
+### serial~Baud Rates
+The `B*` constants select the port baud rate and are used with the
+`ispeed`/`ospeed` properties of [setattr()](#module_serial+setattr)
+or as the *speed* argument of
+[setspeed()](#module_serial+setspeed).
+
+**Kind**: inner typedef of [`serial`](#module_serial)  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| B0 | `number` | Hang up (no carrier). |
+| B50 | `number` | 50 baud. |
+| B75 | `number` | 75 baud. |
+| B110 | `number` | 110 baud. |
+| B134 | `number` | 134.5 baud. |
+| B150 | `number` | 150 baud. |
+| B200 | `number` | 200 baud. |
+| B300 | `number` | 300 baud. |
+| B600 | `number` | 600 baud. |
+| B1200 | `number` | 1200 baud. |
+| B1800 | `number` | 1800 baud. |
+| B2400 | `number` | 2400 baud. |
+| B4800 | `number` | 4800 baud. |
+| B9600 | `number` | 9600 baud. |
+| B19200 | `number` | 19200 baud. |
+| B38400 | `number` | 38400 baud. |
+| B57600 | `number` | 57600 baud. |
+| B115200 | `number` | 115200 baud. |
+| B230400 | `number` | 230400 baud. |
+| B460800 | `number` | 460800 baud. |
+| B500000 | `number` | 500000 baud. |
+| B576000 | `number` | 576000 baud. |
+| B921600 | `number` | 921600 baud. |
+| B1000000 | `number` | 1000000 baud. |
+| B1152000 | `number` | 1152000 baud. |
+| B1500000 | `number` | 1500000 baud. |
+| B2000000 | `number` | 2000000 baud. |
+| B2500000 | `number` | 2500000 baud. |
+| B3000000 | `number` | 3000000 baud. |
+| B3500000 | `number` | 3500000 baud. |
+| B4000000 | `number` | 4000000 baud. |
+
+<a name="module_serial..Modem Control Line Bits"></a>
+
+### serial~Modem Control Line Bits
+The `TIOCM_*` constants identify the serial port modem control lines
+and are used with [mget()](#module_serial+mget),
+[mset()](#module_serial+mset),
+[mbis()](#module_serial+mbis) and
+[mbic()](#module_serial+mbic).
+
+**Kind**: inner typedef of [`serial`](#module_serial)  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| TIOCM_LE | `number` | Loopback output. |
+| TIOCM_DTR | `number` | Data Terminal Ready. |
+| TIOCM_RTS | `number` | Request To Send. |
+| TIOCM_ST | `number` | Secondary transmit (TX2). |
+| TIOCM_SR | `number` | Secondary receive (RX2). |
+| TIOCM_CTS | `number` | Clear To Send. |
+| TIOCM_CAR | `number` | Carrier Detect. |
+| TIOCM_CD | `number` | Carrier Detect (alias). |
+| TIOCM_RNG | `number` | Ring Indicator. |
+| TIOCM_RI | `number` | Ring Indicator (alias). |
+| TIOCM_DSR | `number` | Data Set Ready. |
+
+<a name="module_serial..Serial Port Flags"></a>
+
+### serial~Serial Port Flags
+The `ASYNC_*` constants are flags of the `flags` property returned by
+[getinfo()](#module_serial+getinfo) and accepted by
+[setinfo()](#module_serial+setinfo).
+
+**Kind**: inner typedef of [`serial`](#module_serial)  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| ASYNC_HUP_NOTIFY | `number` | Send SIGHUP when the port is closed. |
+| ASYNC_FOURPORT | `number` | Enable four-port mode. |
+| ASYNC_SAK | `number` | Enable special "SAK" character handling. |
+| ASYNC_SPD_HI | `number` | High speed serial support (> 115200). |
+| ASYNC_SPD_VHI | `number` | Very high speed serial support (> 230400). |
+| ASYNC_SPD_SHI | `number` | Shigh speed serial support (1.5-3 Mbit). |
+| ASYNC_SPD_CUST | `number` | Custom divisor baud rate. |
+| ASYNC_SPD_WARP | `number` | Warp speed serial (bit-banged). |
+| ASYNC_SPD_MASK | `number` | Mask for the speed selection bits. |
+| ASYNC_SKIP_TEST | `number` | Skip the UART presence test. |
+| ASYNC_AUTO_IRQ | `number` | Auto-detect the IRQ line. |
+| ASYNC_CALLOUT_NOHUP | `number` | Do not send SIGHUP on close. |
+| ASYNC_LOW_LATENCY | `number` | Enable low latency mode. |
+| ASYNC_BUGGY_UART | `number` | Workaround for buggy UARTs. |
+| ASYNC_CLOSING_WAIT_INF | `number` | Infinite closing wait. |
+| ASYNC_CLOSING_WAIT_NONE | `number` | No closing wait. |
+
+<a name="module_serial..Serial Port Types"></a>
+
+### serial~Serial Port Types
+The `PORT_*` constants identify the serial port type of the `type`
+property returned by [getinfo()](#module_serial+getinfo) and
+accepted by [setinfo()](#module_serial+setinfo).
+
+**Kind**: inner typedef of [`serial`](#module_serial)  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| PORT_UNKNOWN | `number` | Unknown port type. |
+| PORT_8250 | `number` | Generic 8250 UART. |
+| PORT_16450 | `number` | 16450 UART. |
+| PORT_16550 | `number` | 16550 UART. |
+| PORT_16550A | `number` | 16550A UART. |
+| PORT_16650 | `number` | 16650 UART. |
+| PORT_16650V2 | `number` | 16650V2 UART. |
+| PORT_16750 | `number` | 16750 UART. |
 
 ---
 
@@ -10402,6 +12131,11 @@ instance.
 
 A callback function must be provided to be executed when the timer expires.
 
+While the timer is armed, the event loop keeps it alive. Once it expired
+and the callback did not rearm it, the timer is freed as soon as the script
+no longer refers to it; a retained instance can be rearmed with
+`.set(timeout)`.
+
 **Kind**: instance method of [`uloop`](#module_uloop)  
 **Returns**: [`timer`](#module_uloop.timer) - Returns a timer instance for scheduling callbacks.
 Returns `null` when the timeout or callback arguments are invalid.  
@@ -10429,8 +12163,12 @@ Creates a handle instance for monitoring file descriptor events.
 This function creates a handle instance for monitoring events on a file
 descriptor, file, or socket. It takes the file or socket handle, a callback
 function to be invoked when the specified IO events occur, and bitwise OR-ed
-flags of IO events (`ULOOP_READ`, `ULOOP_WRITE`) that the callback should be
-invoked for.
+flags of IO events (`ULOOP_READ`, `ULOOP_WRITE`, `ULOOP_PRIORITY`) that the
+callback should be invoked for.
+
+Unless `ULOOP_ERROR_CB` is given, the event loop removes the descriptor on
+an error or hangup and invokes the callback a last time. The handle is
+then freed as soon as the script no longer refers to it.
 
 **Kind**: instance method of [`uloop`](#module_uloop)  
 **Returns**: [`handle`](#module_uloop.handle) - Returns a handle instance for monitoring file descriptor events.
@@ -10440,7 +12178,7 @@ Returns `null` when the handle, callback or signal arguments are invalid.
 | --- | --- | --- |
 | handle | `number` \| `module:fs.file` \| `module:fs.proc` \| `module:socket.socket` \| `module:io.handle` | The file handle (descriptor number, file or socket instance). |
 | callback | `function` | The callback function to be invoked when the specified IO events occur. |
-| events | `number` | Bitwise OR-ed flags of IO events (`ULOOP_READ`, `ULOOP_WRITE`) that the callback should be invoked for. |
+| events | `number` | Bitwise OR-ed flags of IO events (`ULOOP_READ`, `ULOOP_WRITE`, `ULOOP_PRIORITY`) that the callback should be invoked for. At least one IO event is required; mode flags such as `ULOOP_ERROR_CB` alone are rejected. |
 
 **Example**  
 ```js
@@ -10466,14 +12204,29 @@ It takes the executable path string, an optional string array as the argument
 vector, an optional dictionary describing environment variables, and a
 callback function to be invoked when the invoked process ends.
 
+When a function is given instead of the executable path, it is invoked in
+the child process after fork(), receiving the argument vector and the
+environment dictionary as parameters. It may perform any preparatory work,
+such as setting up file descriptors, and must return the complete argument
+vector to execute, with the executable path as first element. Changes made
+to the environment dictionary by the function apply to the environment of
+the executed program; the executable is searched in the `PATH` of the
+calling process. If the function calls `exit()`, the child process exits
+with the given code. If it throws an exception or does not return a
+non-empty array, the child process exits with code 255.
+
+The function runs outside of the event loop: signals received by the child
+process do not invoke the signal callbacks of the event loop.
+
 **Kind**: instance method of [`uloop`](#module_uloop)  
 **Returns**: [`process`](#module_uloop.process) - Returns a process instance for executing external programs.
-Returns `null` on error, e.g. due to `exec()` failure or invalid arguments.  
+Returns `null` on invalid arguments or `fork()` failure. If the program
+cannot be executed, the callback receives the exit code 255.  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| executable | `string` | The path to the executable program. |
-| [args] | `Array.<string>` | Optional. An array of strings representing the arguments passed to the executable. |
+| executable | `string` \| `function` | The path to the executable program, or a function returning the argument vector to execute. |
+| [args] | `Array.<string>` | Optional. An array of strings representing the arguments passed to the executable, or to the function. |
 | [env] | `Object.<string, \*>` | Optional. A dictionary describing environment variables for the process. |
 | callback | `function` | The callback function to be invoked when the invoked process ends. Receives the exit code for a normally exited process, or the negative signal number if the process was terminated by a signal. |
 
@@ -10481,6 +12234,18 @@ Returns `null` on error, e.g. due to `exec()` failure or invalid arguments.
 ```js
 // Create a process instance for executing 'ls' command
 const myProcess = uloop.process("/bin/ls", ["-l", "/tmp"], null, (code) => {
+    printf(`Process exited with code ${code}\n`);
+});
+
+// Redirect stderr in the child process before executing 'ls'
+const myProcess = uloop.process((args, env) => {
+    const fs = require('fs');
+    const errlog = fs.open('/tmp/error.log', 'w');
+    fs.dup2(errlog.fileno(), 2);
+    errlog.close();
+
+    return ["/bin/ls", ...args];
+}, ["-l", "/tmp"], null, (code) => {
     printf(`Process exited with code ${code}\n`);
 });
 ```
@@ -10542,7 +12307,7 @@ Returns `null` when the timeout or callback arguments are invalid.
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
-| [timeout] | `number` | `-1` | Optional. The interval duration in milliseconds. Defaults to -1, indicating the interval is not initially armed. |
+| [timeout] | `number` | `-1` | Optional. The interval duration in milliseconds. Defaults to -1, indicating the interval is not initially armed. A zero or negative value also leaves the interval unarmed. |
 | callback | `function` |  | The callback function to be executed when the interval expires. |
 
 **Example**  
@@ -10598,16 +12363,17 @@ const mySignal = uloop.signal("SIGINT", () => {
 Rearms the uloop timer with the specified timeout.
 
 This method rearms the uloop timer with the specified timeout value,
-allowing it to trigger after the specified amount of time. If no timeout
-value is provided or if the provided value is negative, the timer remains
-disabled until rearmed with a positive timeout value.
+allowing it to trigger after the specified amount of time. A zero or
+negative timeout expires the timer on the next event loop iteration. If no
+timeout value or `null` is provided, the timer is disarmed and keeps its
+callback, so that a later call can rearm it.
 
 **Kind**: instance method of [`timer`](#module_uloop.timer)  
 **Returns**: `boolean` - Returns `true` on success, `null` on error, such as an invalid timeout argument.  
 
-| Param | Type | Default | Description |
-| --- | --- | --- | --- |
-| [timeout] | `number` | `-1` | Optional. The timeout value in milliseconds until the timer expires. Defaults to -1, which disables the timer until rearmed with a positive timeout. |
+| Param | Type | Description |
+| --- | --- | --- |
+| [timeout] | `number` | Optional. The timeout value in milliseconds until the timer expires. Without a value, the timer is disarmed. |
 
 **Example**  
 ```js
@@ -10644,6 +12410,8 @@ else
 Cancels the uloop timer, disarming it and removing it from the event loop.
 
 This method destroys the uloop timer and releases its associated resources.
+Calling it on a timer that already fired is not required; the timer then
+only drops its callback and returns `false`.
 
 **Kind**: instance method of [`timer`](#module_uloop.timer)  
 **Returns**: `boolean` - Returns `true` on success.  
@@ -10703,6 +12471,20 @@ Unregisters the uloop handle.
 This method unregisters the uloop handle from the uloop event loop and frees
 any associated resources. After calling this method, the handle instance
 should no longer be used.
+
+Call this method before closing the underlying descriptor. The event loop
+does not notice a closed descriptor and keeps the handle alive until it
+is deleted.
+
+A handle knows its descriptor only by number, device and inode, and checks
+them when it is deleted. A handle whose descriptor was closed is disabled
+for good once the check fails, once uloop rejects the removal, or once
+another handle is created on the same number. It then stays allocated and
+ignores events. If the number was reused for the same file opened anew, for
+example the same path or device node, and a watcher outside of this module,
+such as the application that embeds ucode, watches it, the check cannot
+tell the two files apart, and deleting the old handle removes the other
+watcher's entry.
 
 **Kind**: instance method of [`handle`](#module_uloop.handle)  
 **Returns**: `void` - This function does not return a value.  
@@ -10953,15 +12735,16 @@ Rearms the uloop interval timer with the specified interval.
 
 This method rearms the interval timer with the specified interval value,
 allowing it to trigger repeatedly after the specified amount of time. If no
-interval value is provided or if the provided value is negative, the interval
-remains disabled until rearmed with a positive interval value.
+interval value or `null` is provided, the interval is disarmed and keeps
+its callback, so that a later call can rearm it.
 
 **Kind**: instance method of [`interval`](#module_uloop.interval)  
-**Returns**: `boolean` - Returns `true` on success, `null` on error, such as an invalid interval argument.  
+**Returns**: `boolean` - Returns `true` on success, `null` on error, such as a zero or negative
+interval.  
 
-| Param | Type | Default | Description |
-| --- | --- | --- | --- |
-| [interval] | `number` | `-1` | Optional. The interval value in milliseconds specifying when the interval triggers again. Defaults to -1, which disables the interval until rearmed with a positive interval value. |
+| Param | Type | Description |
+| --- | --- | --- |
+| [interval] | `number` | Optional. The interval value in milliseconds specifying when the interval triggers again. Without a value, the interval is disarmed. |
 
 **Example**  
 ```js
@@ -11092,6 +12875,8 @@ events that should be monitored on the given handle.
 | ULOOP_WRITE | `number` | File or socket is writable. |
 | ULOOP_EDGE_TRIGGER | `number` | Enable edge-triggered event mode. |
 | ULOOP_BLOCKING | `number` | Do not make descriptor non-blocking. |
+| ULOOP_ERROR_CB | `number` | Deliver the error state to the callback instead of removing the descriptor from the event loop. |
+| ULOOP_PRIORITY | `number` | Priority data is readable, e.g. TCP urgent data (epoll only, requires a libubox with `ULOOP_PRIORITY` support). |
 
 ---
 

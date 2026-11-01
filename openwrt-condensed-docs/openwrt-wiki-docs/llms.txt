@@ -1,6 +1,6 @@
 # OpenWrt Wiki Developer Documentation Index
 # Source: https://openwrt.org/docs/
-# Generated: 2026-10-01 10:51 UTC
+# Generated: 2026-11-01 11:10 UTC
 # Scope: /docs/techref/ + /docs/guide-developer/ -- last 2 years
 # Discovery: DokuWiki namespace index (no sitemap)
 # Incremental: unchanged pages are preserved from previous run.
@@ -28,7 +28,7 @@
 - [openwrt-guide-developer-embedding-files-in-image.md](/openwrt-wiki-docs/openwrt-guide-developer-embedding-files-in-image.md): embedding-files-in-image (modified: unknown) -- https://openwrt.org/docs/guide-developer/embedding-files-in-image
 - [openwrt-guide-developer-external-toolchain.md](/openwrt-wiki-docs/openwrt-guide-developer-external-toolchain.md): External Toolchain (modified: unknown) -- https://openwrt.org/docs/guide-developer/external_toolchain
 - [openwrt-guide-developer-feeds.md](/openwrt-wiki-docs/openwrt-guide-developer-feeds.md): OpenWrt Feeds (modified: unknown) -- https://openwrt.org/docs/guide-developer/feeds
-- [openwrt-guide-developer-frequent-pr-mistakes.md](/openwrt-wiki-docs/openwrt-guide-developer-frequent-pr-mistakes.md): Frequent PR mistakes or "How to prevent my PR from getting delayed for sure" (modified: unknown) -- https://openwrt.org/docs/guide-developer/frequent-pr-mistakes
+- [openwrt-guide-developer-frequent-pr-mistakes.md](/openwrt-wiki-docs/openwrt-guide-developer-frequent-pr-mistakes.md): Frequent PR mistakes or “How to prevent my PR from getting delayed for sure” (modified: unknown) -- https://openwrt.org/docs/guide-developer/frequent-pr-mistakes
 - [openwrt-guide-developer-gdb.md](/openwrt-wiki-docs/openwrt-guide-developer-gdb.md): GNU Debugger (modified: unknown) -- https://openwrt.org/docs/guide-developer/gdb
 - [openwrt-guide-developer-hw-hacking-first-steps.md](/openwrt-wiki-docs/openwrt-guide-developer-hw-hacking-first-steps.md): Hardware Hacking First Steps (modified: unknown) -- https://openwrt.org/docs/guide-developer/hw.hacking.first.steps
 - [openwrt-guide-developer-imagebuilder-frontends.md](/openwrt-wiki-docs/openwrt-guide-developer-imagebuilder-frontends.md): Image Builder frontends (modified: unknown) -- https://openwrt.org/docs/guide-developer/imagebuilder_frontends
@@ -68,10 +68,11 @@
 - [openwrt-techref-flash-layout.md](/openwrt-wiki-docs/openwrt-techref-flash-layout.md): The OpenWrt Flash Layout (modified: unknown) -- https://openwrt.org/docs/techref/flash.layout
 - [openwrt-techref-flash.md](/openwrt-wiki-docs/openwrt-techref-flash.md): Flash memory (modified: unknown) -- https://openwrt.org/docs/techref/flash
 - [openwrt-techref-headers.md](/openwrt-wiki-docs/openwrt-techref-headers.md): TRX vs. TRX2 vs. BIN (modified: unknown) -- https://openwrt.org/docs/techref/headers
-- [openwrt-techref-hotplug-legacy.md](/openwrt-wiki-docs/openwrt-techref-hotplug-legacy.md): Hotplug -- Legacy (modified: unknown) -- https://openwrt.org/docs/techref/hotplug_legacy
+- [openwrt-techref-hotplug-legacy.md](/openwrt-wiki-docs/openwrt-techref-hotplug-legacy.md): Hotplug – Legacy (modified: unknown) -- https://openwrt.org/docs/techref/hotplug_legacy
 - [openwrt-techref-image-format.md](/openwrt-wiki-docs/openwrt-techref-image-format.md): Image formats (modified: unknown) -- https://openwrt.org/docs/techref/image.format
 - [openwrt-techref-image-makefile.md](/openwrt-wiki-docs/openwrt-techref-image-makefile.md): image/Makefile Details (modified: unknown) -- https://openwrt.org/docs/techref/image.makefile
 - [openwrt-techref-init-detail-cc.md](/openwrt-wiki-docs/openwrt-techref-init-detail-cc.md): Init (User space boot) reference for Chaos Calmer: procd (modified: unknown) -- https://openwrt.org/docs/techref/init.detail.cc
+- [openwrt-techref-initscripts.md](/openwrt-wiki-docs/openwrt-techref-initscripts.md): Init Scripts (modified: unknown) -- https://openwrt.org/docs/techref/initscripts
 - [openwrt-techref-internal-layout.md](/openwrt-wiki-docs/openwrt-techref-internal-layout.md): Internal Layout D-Link DIR-825 (modified: unknown) -- https://openwrt.org/docs/techref/internal.layout
 - [openwrt-techref-libnl.md](/openwrt-wiki-docs/openwrt-techref-libnl.md): libnl and libnl-tiny – Technical Reference (modified: unknown) -- https://openwrt.org/docs/techref/libnl
 - [openwrt-techref-libubox.md](/openwrt-wiki-docs/openwrt-techref-libubox.md): libubox (modified: unknown) -- https://openwrt.org/docs/techref/libubox

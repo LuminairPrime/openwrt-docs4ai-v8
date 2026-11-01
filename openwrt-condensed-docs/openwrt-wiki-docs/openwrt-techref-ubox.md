@@ -2,7 +2,7 @@
 
 > **Source:** https://openwrt.org/docs/techref/ubox
 > **Last modified:** unknown
-> **Fetched:** 2026-10-01 10:51 UTC
+> **Fetched:** 2026-11-01 11:10 UTC
 
 ---
 

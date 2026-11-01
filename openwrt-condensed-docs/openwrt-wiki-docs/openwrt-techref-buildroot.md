@@ -2,7 +2,7 @@
 
 > **Source:** https://openwrt.org/docs/techref/buildroot
 > **Last modified:** unknown
-> **Fetched:** 2026-10-01 10:50 UTC
+> **Fetched:** 2026-11-01 11:09 UTC
 
 ---
 
@@ -55,7 +55,7 @@ The target can be a local git kernel repository.
 
 :!: You should patch your tree to contain OpenWrt changes - builds might fail to compile or fail at boot.
 
-:!: Musl libc need patches to kernel headers that fix redifinitions errors with user space headers. uclibc and glibc don't need these changes.
+:!: Musl libc need patches to kernel headers that fix redifinitions errors with user space headers. uclibc and glibc don’t need these changes.
 
 Example:
 

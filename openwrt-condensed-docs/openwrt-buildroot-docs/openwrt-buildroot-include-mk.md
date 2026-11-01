@@ -1,7 +1,7 @@
 # OpenWrt Buildroot: Build System Include Files
 
 > **Source:** https://github.com/openwrt/openwrt/tree/master/include
-> **Generated:** 2026-10-01 10:48 UTC from commit `c1b3943`
+> **Generated:** 2026-11-01 11:07 UTC from commit `382a210`
 
 Core build system Makefile fragments.
 
@@ -283,6 +283,39 @@ Copyright (C) 2007-2020 OpenWrt.org
 ```
 
 > Source: https://github.com/openwrt/openwrt/blob/master/include/quilt.mk
+
+---
+
+## `rust-host-build.mk`
+
+```
+SPDX-License-Identifier: GPL-2.0-only
+Copyright (C) 2023 Luca Barbato and Donald Hoskins
+```
+
+> Source: https://github.com/openwrt/openwrt/blob/master/include/rust-host-build.mk
+
+---
+
+## `rust-package.mk`
+
+```
+SPDX-License-Identifier: GPL-2.0-only
+Copyright (C) 2023 Luca Barbato and Donald Hoskins
+```
+
+> Source: https://github.com/openwrt/openwrt/blob/master/include/rust-package.mk
+
+---
+
+## `rust-values.mk`
+
+```
+SPDX-License-Identifier: GPL-2.0-only
+Copyright (C) 2023 Luca Barbato and Donald Hoskins
+```
+
+> Source: https://github.com/openwrt/openwrt/blob/master/include/rust-values.mk
 
 ---
 

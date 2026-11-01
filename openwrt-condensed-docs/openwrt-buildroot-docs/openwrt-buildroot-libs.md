@@ -1,7 +1,7 @@
 # OpenWrt Buildroot: `libs` packages
 
 > **Source:** https://github.com/openwrt/openwrt/tree/master/package/libs
-> **Generated:** 2026-10-01 10:48 UTC from commit `c1b3943`
+> **Generated:** 2026-11-01 11:07 UTC from commit `382a210`
 
 ---
 
@@ -71,9 +71,9 @@
 
 | Field | Value |
 |---|---|
-| Version | 2.15.0 |
+| Version | 2.15.1 |
 | License | MIT |
-| Source URL | https://codeload.github.com/akheron/$(PKG_NAME)/tar.gz/v$(PKG_VERSION)? |
+| Source URL | https://github.com/akheron/$(PKG_NAME)/releases/download/v$(PKG_VERSION) |
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/libs/jansson
 
@@ -83,7 +83,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.7.0 |
+| Version | 1.8.0 |
 | Maintainer | Tony Ambardar <itugrok@yahoo.com> |
 | Source URL | https://github.com/libbpf/libbpf |
 
@@ -120,12 +120,24 @@
 
 | Field | Value |
 |---|---|
-| Version | 2.1.12 |
+| Version | 2.1.13 |
 | License | BSD-3-Clause |
 | Maintainer | Jo-Philipp Wich <jo@mein.io> |
 | Source URL | https://github.com/libevent/libevent/releases/download/release-$(PKG_VERSION)-stable |
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/libs/libevent2
+
+---
+
+## `libffi`
+
+| Field | Value |
+|---|---|
+| Version | 3.8.0 |
+| License | MIT |
+| Source URL | https://github.com/libffi/libffi/releases/download/v$(PKG_VERSION) |
+
+> Source: https://github.com/openwrt/openwrt/tree/master/package/libs/libffi
 
 ---
 
@@ -146,10 +158,10 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.18 |
+| Version | 0.19 |
 | License | MIT |
 | Maintainer | Felix Fietkau <nbd@nbd.name> |
-| Source URL | https://s3.amazonaws.com/json-c_releases/releases/ |
+| Source URL | https://github.com/json-c/json-c/releases/download/json-c-$(PKG_VERSION)-20260627 |
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/libs/libjson-c
 
@@ -184,7 +196,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.1.0 |
+| Version | 1.1.1 |
 | License | GPL-2.0-or-later |
 | Maintainer | Jo-Philipp Wich <jo@mein.io> |
 | Source URL | https://www.netfilter.org/projects/libnetfilter_conntrack/files |
@@ -210,7 +222,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.3.1 |
+| Version | 1.3.2 |
 | License | GPL-2.0-or-later |
 | Maintainer | Steven Barth <steven@midlink.org> |
 | Source URL | https://netfilter.org/projects/$(PKG_NAME)/files |
@@ -290,6 +302,18 @@
 | Source URL | https://github.com/SELinuxProject/selinux/releases/download/$(PKG_VERSION) |
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/libs/libsepol
+
+---
+
+## `libstd-rust`
+
+| Field | Value |
+|---|---|
+| License | Apache-2.0 MIT |
+| Maintainer | Daniel Golle <daniel@makrotopia.org> |
+| Source URL | https://static.rust-lang.org/dist/ |
+
+> Source: https://github.com/openwrt/openwrt/tree/master/package/libs/libstd-rust
 
 ---
 
@@ -382,7 +406,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 2.15.3 |
+| Version | 2.15.4 |
 | License | MIT |
 | Source URL | @GNOME/libxml2/$(basename $(PKG_VERSION)) |
 
@@ -455,7 +479,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 3.5.8 |
+| Version | 3.5.9 |
 | License | Apache-2.0 |
 | Maintainer | Eneas U de Queiroz <cotequeiroz@gmail.com> |
 | Source URL | https://www.openssl.org/source/ https://www.openssl.org/source/old/$(PKG_BASE)/ https://github.com/openssl/openssl/relea |
@@ -468,7 +492,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 10.47 |
+| Version | 10.49 |
 | License | BSD-3-Clause |
 | Maintainer | Shane Peelar <lookatyouhacker@gmail.com> |
 | Source URL | https://github.com/PCRE2Project/pcre2/releases/download/$(PKG_NAME)-$(PKG_VERSION) |
@@ -562,7 +586,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 5.9.2 |
+| Version | 5.9.4 |
 | License | GPL-3.0-or-later |
 | Maintainer | Eneas U de Queiroz <cotequeiroz@gmail.com> |
 | Source URL | https://github.com/wolfSSL/wolfssl/archive/v$(PKG_REAL_VERSION) |
@@ -575,9 +599,9 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.3.2 |
+| Version | 2.3.3 |
 | License | Zlib |
-| Source URL | https://github.com/madler/zlib/releases/download/v$(PKG_VERSION) |
+| Source URL | https://github.com/zlib-ng/zlib-ng.git |
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/libs/zlib
 

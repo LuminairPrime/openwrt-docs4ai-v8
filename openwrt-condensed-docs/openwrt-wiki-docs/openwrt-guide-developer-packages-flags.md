@@ -2,7 +2,7 @@
 
 > **Source:** https://openwrt.org/docs/guide-developer/packages.flags
 > **Last modified:** unknown
-> **Fetched:** 2026-10-01 10:49 UTC
+> **Fetched:** 2026-11-01 11:08 UTC
 
 ---
 
@@ -43,7 +43,7 @@ Typically you should only add additional options to compile flags.
 
     TARGET_CFLAGS+= -Wall
 
-Example: Support multiple library versions via .../usr/lib/libname-v1/ or .../usr/lib/libname-v2/ and select them.
+Example: Support multiple library versions via …/usr/lib/libname-v1/ or …/usr/lib/libname-v2/ and select them.
 
 :!: BUG CXXFLAGS can contain wrong options because GCC/G++ accept different ones.
 
