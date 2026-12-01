@@ -1,6 +1,6 @@
 # OpenWrt Buildroot Package Documentation Complete Reference
 
-> **Generated:** 2026-11-01 11:10 UTC
+> **Generated:** 2026-12-01 22:25 UTC
 > **Source:** https://github.com/openwrt/openwrt
 > **Contains:** 7 documents concatenated
 
@@ -641,7 +641,7 @@ $ git format-patch -p -k --no-renames --no-binary -o $OPENWRT_ROOT/package/boot/
 
 | Field | Value |
 |---|---|
-| Version | 20261019 |
+| Version | 20261124 |
 | Maintainer | Felix Fietkau <nbd@nbd.name> |
 | Source URL | @KERNEL/linux/kernel/firmware |
 
@@ -1358,7 +1358,7 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 9.016.01 |
+| Version | 9.018.00 |
 | License | GPLv2 |
 | Maintainer | Alvaro Fernandez Rojas <noltari@gmail.com> include $(INCLUDE_DIR)/[kernel.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) include $(INCLUDE_DIR)/[package.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) define KernelPackage/r8125 SUBMENU:=Network Devices TITLE:=Realtek RTL8125 PCI 2.5 Gigabit |
 | Source URL | https://github.com/openwrt/rtl8125/releases/download/$(PKG_VERSION) |
@@ -1371,7 +1371,7 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 10.016.00 |
+| Version | 10.018.00 |
 | License | GPLv2 |
 | Maintainer | Alvaro Fernandez Rojas <noltari@gmail.com> include $(INCLUDE_DIR)/[kernel.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) include $(INCLUDE_DIR)/[package.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) define KernelPackage/r8126 SUBMENU:=Network Devices TITLE:=Realtek RTL8126 PCI 5 Gigabit E |
 | Source URL | https://github.com/openwrt/rtl8126/releases/download/$(PKG_VERSION) |
@@ -1384,7 +1384,7 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 11.015.00 |
+| Version | 11.017.02 |
 | License | GPLv2 |
 | Maintainer | Alvaro Fernandez Rojas <noltari@gmail.com> include $(INCLUDE_DIR)/[kernel.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) include $(INCLUDE_DIR)/[package.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) define KernelPackage/r8127 SUBMENU:=Network Devices TITLE:=Realtek RTL8127 PCI 10 Gigabit  |
 | Source URL | https://github.com/openwrt/rtl8127/releases/download/$(PKG_VERSION) |
@@ -1397,7 +1397,7 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 8.056.02 |
+| Version | 8.057.00 |
 | License | GPLv2 |
 | Maintainer | Alvaro Fernandez Rojas <noltari@gmail.com> include $(INCLUDE_DIR)/[kernel.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) include $(INCLUDE_DIR)/[package.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) define KernelPackage/r8168 SUBMENU:=Network Devices TITLE:=Realtek RTL8168 PCI Gigabit Eth |
 | Source URL | https://github.com/openwrt/rtl8168/releases/download/$(PKG_VERSION) |
@@ -1857,7 +1857,7 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 3.6.7 |
+| Version | 3.6.8 |
 | License | GPL-2.0-or-later |
 | Source URL | https://github.com/Mbed-TLS/$(PKG_NAME)/releases/download/$(PKG_NAME)-$(PKG_VERSION) |
 
@@ -2320,7 +2320,7 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 2026.09.17 |
+| Version | 2026.11.16 |
 | License | BSD-3-Clause |
 | Source URL | https://github.com/raspberrypi/utils.git |
 

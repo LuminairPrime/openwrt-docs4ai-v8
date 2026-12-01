@@ -2,7 +2,7 @@
 
 > **Source:** https://openwrt.org/docs/techref/bootloader
 > **Last modified:** unknown
-> **Fetched:** 2026-11-01 11:09 UTC
+> **Fetched:** 2026-12-01 22:23 UTC
 
 ---
 
@@ -82,11 +82,12 @@ An embedded bootloader fulfills the same functionality as the [BIOS](https://en.
 - [Adam2](/docs/techref/bootloader/adam2) \<color red\>proprietary\</color\> for AR7/UR8
   - [pspboot](/docs/techref/bootloader/pspboot) \<color red\>proprietary\</color\> the only slightly compatible successor of Adam2.
 - [brnboot](/docs/techref/bootloader/brnboot) \<color red\>unknown\</color\> sometimes called AMAZON Loader.
-- [bootbase](/docs/techref/bootloader/bootbase) \<color red\>unknown\</color\> used by the ZyXEL Prestige 660HW-xx and Prestige 660M-xx devices (and probably other ZyXEL products). <http://www.ixo.de/info/zyxel_uclinux/>
+- [bootbase](/docs/techref/bootloader/bootbase) + zLoader \<color red\>unknown\</color\> used by the ZyXEL Prestige 660HW-xx and Prestige 660M-xx devices (and probably other ZyXEL products). <http://www.ixo.de/info/zyxel_uclinux/>
 - [jboot](/docs/techref/bootloader/jboot) \<color red\>unknown\</color\>
 - [myloader](/docs/techref/bootloader/myloader) \<color red\>unknown\</color\>
 - [pp_boot](/docs/techref/bootloader/pp_boot) \<color red\>unknown\</color\>
 - [tcBoot](/docs/techref/bootloader/tcBoot) \<color red\>unknown\</color\> used by EcoNet and Airoha devices.
+- [bismarck](/docs/techref/bootloader/bismarck) \<color red\>unknown\</color\> used by Realtek devices.
 - [yamon](/docs/techref/bootloader/yamon) \<color red\>unknown\</color\> by [Imagination Technology](https://en.wikipedia.org/wiki/Imagination Technology); the Linux kernel can only be booted when it is in SREC format.
 - [Breed](/docs/techref/bootloader/Breed) - Breed booatloader
 - [bl-mt798x](/docs/techref/bootloader/bl-mt798x) - ATF and u-boot for mt798x-based routers

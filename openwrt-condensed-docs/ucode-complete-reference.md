@@ -1,6 +1,6 @@
 # ucode Complete Reference
 
-> **Generated:** 2026-11-01 11:10 UTC
+> **Generated:** 2026-12-01 22:25 UTC
 > **Source:** https://github.com/jow-/ucode
 > **Contains:** 17 documents concatenated
 
@@ -429,8 +429,9 @@ test();               // Starts debugger, breaking before `print(…)`
 | [source] | `string` | The original regex source pattern. Only applicable to `regexp` values. |
 | [icase] | `boolean` | Whether the compiled regex has the `i` (ignore case) flag set. Only applicable to `regexp` values. |
 | [global] | `boolean` | Whether the compiled regex has the `g` (global) flag set. Only applicable to `regexp` values. |
-| [newline] | `boolean` | Whether the compiled regex has the `s` (single line) flag set. Only applicable to `regexp` values. |
-| [nsub] | `number` | The amount of capture groups within the regular expression. Only applicable to `regexp` values. |
+| [newline] | `boolean` | Whether the compiled regex has the `s` (single line) flag set, which makes the dot operator match newlines. Only applicable to `regexp` values. |
+| [multiline] | `boolean` | Whether the compiled regex has the `m` (multi line) flag set, which makes `^` and `$` match at line boundaries. Only applicable to `regexp` values. |
+| [nsub] | `number` | The amount of capture groups within the regular expression, as written; the groups the preprocessing introduces on behalf of the `m` flag are not counted. Only applicable to `regexp` values. |
 | [name] | `string` | The name of the non-anonymous function. Only applicable to `cfunction` and `closure` values. Set to `null` for anonymous function values. |
 | [arrow] | `boolean` | Indicates whether the ucode function value is an arrow function. Only applicable to `closure` values. |
 | [module] | `boolean` | Indicates whether the ucode function value is a module entry point. Only applicable to `closure` values. |

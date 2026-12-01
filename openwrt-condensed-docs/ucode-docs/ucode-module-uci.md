@@ -2,7 +2,7 @@
 module: uci
 title: ucode module - uci
 source: https://github.com/jow-/ucode/blob/master/lib/uci.c
-generated: 2026-11-01 11:07 UTC from commit a2c42ea
+generated: 2026-12-01 22:21 UTC from commit dcfb42f
 ---
 
 # ucode module: `uci`

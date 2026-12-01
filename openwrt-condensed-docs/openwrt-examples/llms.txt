@@ -1,6 +1,6 @@
 # OpenWrt Curated LuCI Application Examples
 # Source: https://github.com/openwrt/luci/tree/master/applications
-# Generated: 2026-11-01 11:07 UTC from LuCI commit 5599f42
+# Generated: 2026-12-01 22:21 UTC from LuCI commit 12a6303
 #
 # Four apps selected for distinct pedagogical value. Together they cover the
 # full range of modern LuCI development patterns. All files are raw upstream

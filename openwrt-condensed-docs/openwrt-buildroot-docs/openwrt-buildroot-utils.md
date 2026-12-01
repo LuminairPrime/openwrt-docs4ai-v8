@@ -1,7 +1,7 @@
 # OpenWrt Buildroot: `utils` packages
 
 > **Source:** https://github.com/openwrt/openwrt/tree/master/package/utils
-> **Generated:** 2026-11-01 11:07 UTC from commit `382a210`
+> **Generated:** 2026-12-01 22:21 UTC from commit `93296dc`
 
 ---
 
@@ -34,7 +34,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 2026.09.17 |
+| Version | 2026.11.16 |
 | License | BSD-3-Clause |
 | Source URL | https://github.com/raspberrypi/utils.git |
 

@@ -1,6 +1,6 @@
 # Changes
 
-> Generated: 2026-11-01 11:10 UTC
+> Generated: 2026-12-01 22:25 UTC
 
 ## File Changes Since Last Commit
 
@@ -13,6 +13,6 @@
 
 ## Source Commits
 
-- ucode: `a2c42ea`
-- LuCI: `5599f42`
-- OpenWrt: `382a210`
+- ucode: `dcfb42f`
+- LuCI: `12a6303`
+- OpenWrt: `93296dc`

@@ -1,7 +1,7 @@
 # OpenWrt Buildroot: `kernel` packages
 
 > **Source:** https://github.com/openwrt/openwrt/tree/master/package/kernel
-> **Generated:** 2026-11-01 11:07 UTC from commit `382a210`
+> **Generated:** 2026-12-01 22:21 UTC from commit `93296dc`
 
 ---
 
@@ -220,7 +220,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 9.016.01 |
+| Version | 9.018.00 |
 | License | GPLv2 |
 | Maintainer | Alvaro Fernandez Rojas <noltari@gmail.com> include $(INCLUDE_DIR)/[kernel.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) include $(INCLUDE_DIR)/[package.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) define KernelPackage/r8125 SUBMENU:=Network Devices TITLE:=Realtek RTL8125 PCI 2.5 Gigabit |
 | Source URL | https://github.com/openwrt/rtl8125/releases/download/$(PKG_VERSION) |
@@ -233,7 +233,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 10.016.00 |
+| Version | 10.018.00 |
 | License | GPLv2 |
 | Maintainer | Alvaro Fernandez Rojas <noltari@gmail.com> include $(INCLUDE_DIR)/[kernel.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) include $(INCLUDE_DIR)/[package.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) define KernelPackage/r8126 SUBMENU:=Network Devices TITLE:=Realtek RTL8126 PCI 5 Gigabit E |
 | Source URL | https://github.com/openwrt/rtl8126/releases/download/$(PKG_VERSION) |
@@ -246,7 +246,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 11.015.00 |
+| Version | 11.017.02 |
 | License | GPLv2 |
 | Maintainer | Alvaro Fernandez Rojas <noltari@gmail.com> include $(INCLUDE_DIR)/[kernel.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) include $(INCLUDE_DIR)/[package.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) define KernelPackage/r8127 SUBMENU:=Network Devices TITLE:=Realtek RTL8127 PCI 10 Gigabit  |
 | Source URL | https://github.com/openwrt/rtl8127/releases/download/$(PKG_VERSION) |
@@ -259,7 +259,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 8.056.02 |
+| Version | 8.057.00 |
 | License | GPLv2 |
 | Maintainer | Alvaro Fernandez Rojas <noltari@gmail.com> include $(INCLUDE_DIR)/[kernel.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) include $(INCLUDE_DIR)/[package.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) define KernelPackage/r8168 SUBMENU:=Network Devices TITLE:=Realtek RTL8168 PCI Gigabit Eth |
 | Source URL | https://github.com/openwrt/rtl8168/releases/download/$(PKG_VERSION) |

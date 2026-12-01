@@ -2,7 +2,7 @@
 
 > **Source:** https://openwrt.org/docs/techref/process.boot
 > **Last modified:** unknown
-> **Fetched:** 2026-11-01 11:10 UTC
+> **Fetched:** 2026-12-01 22:24 UTC
 
 ---
 

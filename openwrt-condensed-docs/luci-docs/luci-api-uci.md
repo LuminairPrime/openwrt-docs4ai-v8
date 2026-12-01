@@ -2,7 +2,7 @@
 module: uci
 title: LuCI API - uci
 source: https://github.com/openwrt/luci/blob/master/modules/luci-base/htdocs/luci-static/resources/uci.js
-generated: 2026-11-01 11:07 UTC from commit 5599f42
+generated: 2026-12-01 22:21 UTC from commit 12a6303
 ---
 
 # LuCI API: `uci`

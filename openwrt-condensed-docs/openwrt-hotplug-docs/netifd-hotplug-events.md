@@ -2,7 +2,7 @@
 module: hotplug_events
 title: OpenWrt hotplug.d Event Handlers
 source: package/**/etc/hotplug.d/*
-generated: 2026-11-01 11:07 UTC
+generated: 2026-12-01 22:21 UTC
 ---
 
 # OpenWrt Core Hotplug Events
@@ -55,7 +55,7 @@ generated: 2026-11-01 11:07 UTC
 # Restart ath12k radios that take long time to initialize on boot
 
 [ "${ACTION}" = "add" ] || exit 0
-[ $(grep -c DRIVER=ath12k_pci /sys/$DEVPATH/device/uevent) -gt 0 ] || exit 0
+grep -qE "^DRIVER=ath12k(_wifi7)?_pci$" /sys/$DEVPATH/device/uevent || exit 0
 
 . /usr/share/libubox/jshn.sh
 

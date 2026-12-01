@@ -1,7 +1,7 @@
 # ucode Documentation Index
-# Source: https://github.com/jow-/ucode (commit: a2c42ea)
+# Source: https://github.com/jow-/ucode (commit: dcfb42f)
 # Live docs: https://ucode.mein.io/
-# Generated: 2026-11-01 11:07 UTC
+# Generated: 2026-12-01 22:21 UTC
 #
 # ucode is a tiny ECMAScript-like scripting language for OpenWrt.
 # Provides bindings for ubus, uci, uloop, netlink, and other OpenWrt APIs.

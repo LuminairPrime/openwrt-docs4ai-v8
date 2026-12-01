@@ -2,7 +2,7 @@
 
 > **Source:** https://openwrt.org/docs/guide-developer/building_kernels_for_debian_binaries
 > **Last modified:** unknown
-> **Fetched:** 2026-11-01 11:07 UTC
+> **Fetched:** 2026-12-01 22:22 UTC
 
 ---
 

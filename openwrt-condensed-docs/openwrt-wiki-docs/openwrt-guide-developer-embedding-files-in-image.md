@@ -2,7 +2,7 @@
 
 > **Source:** https://openwrt.org/docs/guide-developer/embedding-files-in-image
 > **Last modified:** unknown
-> **Fetched:** 2026-11-01 11:08 UTC
+> **Fetched:** 2026-12-01 22:22 UTC
 
 ---
 

@@ -2,7 +2,7 @@
 module: procd
 title: procd init.d API
 source: package/system/procd/files/procd.sh
-generated: 2026-11-01 11:07 UTC
+generated: 2026-12-01 22:21 UTC
 ---
 
 # procd init.d API Reference
@@ -24,6 +24,7 @@ Add an instance to the service described by the previous procd_open_service call
 procd_set_param(type, [value...])
 Available types:
 command: command line (array).
+workdir: working directory
 respawn info: array with 3 values $fail_threshold $restart_timeout $max_fail
 env: environment variable (passed to the process)
 data: arbitrary name/value pairs for detecting config changes (table)

@@ -2,7 +2,7 @@
 
 > **Source:** https://openwrt.org/docs/guide-developer/creating-a-cmake-package-in-openwrt
 > **Last modified:** unknown
-> **Fetched:** 2026-11-01 11:07 UTC
+> **Fetched:** 2026-12-01 22:22 UTC
 
 ---
 

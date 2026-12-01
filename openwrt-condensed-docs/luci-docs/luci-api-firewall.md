@@ -2,7 +2,7 @@
 module: firewall
 title: LuCI API - firewall
 source: https://github.com/openwrt/luci/blob/master/modules/luci-base/htdocs/luci-static/resources/firewall.js
-generated: 2026-11-01 11:07 UTC from commit 5599f42
+generated: 2026-12-01 22:21 UTC from commit 12a6303
 ---
 
 # LuCI API: `firewall`

@@ -1,7 +1,7 @@
 # OpenWrt Buildroot: Build System Include Files
 
 > **Source:** https://github.com/openwrt/openwrt/tree/master/include
-> **Generated:** 2026-11-01 11:07 UTC from commit `382a210`
+> **Generated:** 2026-12-01 22:21 UTC from commit `93296dc`
 
 Core build system Makefile fragments.
 
